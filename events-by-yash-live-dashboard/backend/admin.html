@@ -45,7 +45,7 @@ button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 18px;font-weig
 .badge.used{color:var(--amber);border-color:#5a4a1e}
 .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;overflow:auto;z-index:100}
 .modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:860px;width:100%;padding:24px}
-.modal iframe{width:100%;height:380px;border:1px solid var(--border);border-radius:11px;background:#fff}
+.modal iframe{width:100%;height:min(560px,70vh);display:block;border:1px solid var(--border);border-radius:11px;background:#fff}
 .diff{list-style:none;margin:10px 0;padding:0}.diff li{padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
 .diff li:last-child{border-bottom:0}
 .notice{border:1px solid #5a4a1e;background:#211b0d;color:#f5d98b;border-radius:11px;padding:13px 16px;margin:0 0 16px;font-size:14px}
@@ -386,11 +386,11 @@ function confirmPublish(draft,changed,v){
   this.disabled=true;setStatus($("modalStatus"),"Publishing…");
   api("/api/publish",{method:"POST",body:JSON.stringify({content:draft})})
   .then(function(j){liveContent=Object.assign({},draft,{publishedAt:j.publishedAt});clearDraft();refreshPending();refreshOverview();
-   openModal("<h2>Published successfully</h2><p class='help'>Your live website updates in about a minute (sometimes a few minutes while caches refresh). Open it and refresh to see your changes.</p>"
+   openModal("<h2>Published successfully</h2><p class='help'>Your live website usually updates within a few minutes while caches refresh. Open it and refresh to see your changes.</p>"
     +"<div class='row' style='justify-content:flex-start'><a class='btn-primary shrink' style='padding:10px 18px;border-radius:9px;text-decoration:none' href='"+SITE_URL+"' target='_blank' rel='noopener'>View live website</a>"
     +"<button class='btn-ghost shrink' id='modalClose' type='button'>Done</button></div>");
    $("modalClose").onclick=closeModal;
-   setStatus($("status"),"Published. The live website updates in about a minute.","ok")})
+   setStatus($("status"),"Published. The live website usually updates within a few minutes.","ok")})
   .catch(function(e){setStatus($("modalStatus"),e.message,"err");var b=$("confirmPublishBtn");if(b)b.disabled=false});
  };
 }
@@ -461,7 +461,7 @@ function viewVersion(sha){
    this.disabled=true;setStatus($("modalStatus"),"Restoring…");
    api("/api/restore",{method:"POST",body:JSON.stringify({sha:sha})})
    .then(function(){closeModal();clearDraft();load(true);
-    setStatus($("historyStatus"),"Version restored and published. The live website updates in about a minute.","ok")})
+    setStatus($("historyStatus"),"Version restored and published. The live website usually updates within a few minutes.","ok")})
    .catch(function(e){setStatus($("modalStatus"),e.message,"err")});
   };
  }).catch(function(e){setStatus($("historyStatus"),e.message,"err")});

@@ -268,6 +268,8 @@ const server = http.createServer(async (req, res) => {
         detail: configured ? "Login and publishing are configured." : "Dashboard is missing required settings. Contact your developer." });
       let lastPublished = null, contentOk = false;
       try { const c = await readContentAt(GITHUB_BRANCH); contentOk = Boolean(c); lastPublished = (c && c.publishedAt) || null; } catch {}
+      if (!lastPublished) { try { const h = await gh(`/repos/${GITHUB_REPO}/commits?path=${encodeURIComponent(CONTENT_PATH)}&sha=${encodeURIComponent(GITHUB_BRANCH)}&per_page=1`);
+        if (h.status === 200 && Array.isArray(h.json) && h.json[0]) lastPublished = h.json[0].commit.author.date; } catch {} }
       checks.push({ key: "content", label: "Website content", status: contentOk ? "green" : "red",
         detail: contentOk ? "Published content can be read safely." : "Published content could not be read. Publishing may fail — contact your developer." });
       let siteOk = false, siteStatus = null;
