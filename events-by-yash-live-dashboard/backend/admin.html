@@ -1,67 +1,228 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Events by Yash — Dashboard</title>
+<title>Events by Yash — Website Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0d0d;color:#f5f1e6}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-h1{font-family:Georgia,serif;font-weight:500;margin:6px 0 2px}.gold{color:#e8c96a}
-.sub{color:#bdb5a3;font-size:14px;margin:0 0 18px}
-.card{background:#171713;border:1px solid #2c2a22;border-radius:16px;padding:16px;margin:14px 0}
-label{display:block;font-size:13px;font-weight:600;color:#cfc7b2;margin:14px 0 5px}
-input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a372b;background:#100f0d;color:#fff;font:inherit;font-size:15px}
-textarea{min-height:70px;resize:vertical}
-button{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
-.publish{background:#e8c96a;color:#14120c;width:100%;font-size:16px;padding:15px;margin-top:18px}
-.ghost{background:transparent;color:#e8c96a;border:1px solid #574d2e}
-.small{padding:8px 14px;font-size:13px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .shrink{flex:0 0 auto}
-.status{font-size:14px;margin-top:12px;text-align:center;color:#bdb5a3;min-height:20px}
-.err{color:#ff9c8a}.ok{color:#9fe8b0}
-.svc,.gal{border:1px solid #2c2a22;border-radius:12px;padding:10px;margin:10px 0}
-.gal img{width:100%;height:140px;object-fit:cover;border-radius:9px;display:none;margin-bottom:8px}
-a{color:#e8c96a}.hide{display:none}
-</style></head><body><div class="wrap">
-<p class="gold" style="letter-spacing:.18em;font-size:11px;margin:0">EVENTS BY YASH</p>
-<h1>Website dashboard</h1>
-<p class="sub">Edit, press Publish, and the live website updates. <a href="https://events-by-yash.onrender.com/" target="_blank" rel="noopener">Open live website</a></p>
+:root{--bg:#0B0B0B;--bg2:#151515;--card:#1C1C1C;--border:#303030;--text:#F5F5F5;--muted:#A1A1A1;--white:#FFFFFF;--green:#4ade80;--amber:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--text)}h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0}h2{font-size:19px;font-weight:600;margin:0 0 6px}h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.help{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:70ch}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:232px;flex:0 0 232px;background:var(--bg2);border-right:1px solid var(--border);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{padding:2px 10px 16px}.brand .name{font-weight:600;font-size:16px}.brand .sub{color:var(--muted);font-size:12.5px}
+.navbtn{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:9px;font:inherit;font-size:14.5px;cursor:pointer}
+.navbtn:hover{color:var(--text);background:var(--card)}.navbtn.on{color:var(--white);background:var(--card);font-weight:600}
+.sidefoot{margin-top:auto;padding:10px;color:var(--muted);font-size:12.5px}
+.main{flex:1;min-width:0;padding:26px 30px 90px;max-width:1060px}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.topbar .spacer{flex:1}
+.search{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;width:230px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.grid .card{margin:0}.stat{font-size:15px;font-weight:600}.statlabel{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font:inherit;font-size:15px}
+textarea{min-height:68px;resize:vertical}input:focus,textarea:focus{outline:2px solid #555;outline-offset:0}
+button{font:inherit;cursor:pointer;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14.5px}
+.btn-primary{background:var(--white);color:#000;border:1px solid var(--white)}
+.btn-primary:hover{background:#e5e5e5}.btn-primary:disabled{background:#3a3a3a;color:#888;border-color:#3a3a3a;cursor:not-allowed}
+.btn-ghost{background:var(--bg2);color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:#4a4a4a}
+.btn-danger{background:transparent;color:var(--red);border:1px solid #5a2b2b}.btn-small{padding:7px 13px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .shrink{flex:0 0 auto}
+.status{font-size:14px;margin-top:12px;color:var(--muted);min-height:20px}.err{color:var(--red)}.ok{color:var(--green)}.warn{color:var(--amber)}
+.hide{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--amber)}.dot.red{background:var(--red)}.dot.grey{background:#666}
+.item{border:1px solid var(--border);border-radius:11px;padding:14px;margin:0 0 12px;background:var(--bg2)}
+.item img.thumb{width:100%;height:150px;object-fit:cover;border-radius:8px;display:none;margin-bottom:10px}
+.activity{list-style:none;margin:0;padding:0}.activity li{padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.activity li:last-child{border-bottom:0}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.media-card{border:1px solid var(--border);border-radius:11px;overflow:hidden;background:var(--bg2)}
+.media-card img{width:100%;height:130px;object-fit:cover;display:block;background:#000}
+.media-card .meta{padding:11px 12px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.badge.used{color:var(--amber);border-color:#5a4a1e}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;overflow:auto;z-index:100}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:860px;width:100%;padding:24px}
+.modal iframe{width:100%;height:380px;border:1px solid var(--border);border-radius:11px;background:#fff}
+.diff{list-style:none;margin:10px 0;padding:0}.diff li{padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.diff li:last-child{border-bottom:0}
+.notice{border:1px solid #5a4a1e;background:#211b0d;color:#f5d98b;border-radius:11px;padding:13px 16px;margin:0 0 16px;font-size:14px}
+.login-wrap{max-width:420px;margin:12vh auto;padding:0 16px}
+@media(max-width:820px){.layout{display:block}.sidebar{width:auto;height:auto;position:sticky;top:0;z-index:50;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+.brand{padding:0 8px 0 2px}.brand .sub{display:none}.navbtn{width:auto;padding:8px 11px;font-size:13.5px}.sidefoot{display:none}
+.main{padding:18px 14px 80px}.search{width:100%}}
+</style></head><body>
 
-<div class="card" id="loginCard">
-<label>Dashboard password</label>
-<input id="password" type="password" autocomplete="current-password">
-<button class="publish" id="loginBtn" type="button">Login</button>
-<div class="status" id="loginStatus"></div>
+<div id="loginView" class="login-wrap">
+  <div class="brand" style="padding:0 0 14px"><div class="name">Events by Yash</div><div class="sub">Website dashboard</div></div>
+  <div class="card">
+    <h2>Welcome back</h2>
+    <p class="help">Log in to update your website. Your live website stays untouched until you preview and publish.</p>
+    <label for="password">Dashboard password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <div style="height:16px"></div>
+    <button class="btn-primary" id="loginBtn" type="button" style="width:100%">Log in</button>
+    <div class="status" id="loginStatus"></div>
+  </div>
 </div>
 
-<div id="dash" class="hide">
-<div class="card">
-<label>Announcement bar (leave empty to hide)</label><input id="announcement">
-<label>Main heading</label><input id="heading">
-<label>Heading second line (gold italic)</label><input id="headingAccent">
-<label>Hero text</label><textarea id="heroText"></textarea>
-<label>Call / WhatsApp number</label><input id="phone">
-<label>Instagram handle (without @)</label><input id="instagram">
-<label>Address</label><textarea id="address"></textarea>
-<label>Opening hours</label><input id="hours">
+<div id="appView" class="layout hide">
+  <aside class="sidebar">
+    <div class="brand"><div class="name">Events by Yash</div><div class="sub">Website dashboard</div></div>
+    <nav id="nav">
+      <button class="navbtn on" data-section="overview" type="button">Overview</button>
+      <button class="navbtn" data-section="editor" type="button">Website Editor</button>
+      <button class="navbtn" data-section="media" type="button">Media Library</button>
+      <button class="navbtn" data-section="history" type="button">Version History</button>
+      <button class="navbtn" data-section="health" type="button">Website Health</button>
+      <button class="navbtn" data-section="settings" type="button">Settings</button>
+    </nav>
+    <div class="sidefoot">Changes are drafts until you publish.<br><span id="sideDraftState">No unpublished changes.</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Overview</h1><div class="spacer"></div>
+      <input class="search" id="globalSearch" type="search" placeholder="Search sections, photos…">
+      <a class="btn-ghost" style="padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14.5px" href="https://events-by-yash.onrender.com/" target="_blank" rel="noopener">View website</a>
+    </div>
+    <div id="draftNotice" class="notice hide"></div>
+    <div id="searchResults" class="card hide"></div>
+
+    <!-- OVERVIEW -->
+    <section id="section-overview">
+      <p class="help">Your website at a glance. Edit safely as a draft, preview, then publish when it looks right.</p>
+      <div class="grid">
+        <div class="card"><div class="statlabel">Website status</div><div class="stat" id="ovStatus"><span class="dot grey"></span>Checking…</div><div class="small muted" id="ovStatusDetail"></div></div>
+        <div class="card"><div class="statlabel">Last published</div><div class="stat" id="ovPublished">—</div><div class="small muted">Changes go live a few minutes after publishing.</div></div>
+        <div class="card"><div class="statlabel">Unpublished changes</div><div class="stat" id="ovPending">None</div><div class="small muted" id="ovPendingDetail">Your website is up to date.</div></div>
+        <div class="card"><div class="statlabel">Website address</div><div class="stat small"><a href="https://events-by-yash.onrender.com/" target="_blank" rel="noopener">events-by-yash.onrender.com</a></div><div class="small muted">This is what customers see.</div></div>
+      </div>
+      <div class="card"><h3>Quick actions</h3>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn-primary shrink" data-goto="editor" type="button">Edit website</button>
+          <button class="btn-ghost shrink" id="ovPreview" type="button">Preview changes</button>
+          <button class="btn-ghost shrink" id="ovPublish" type="button">Publish changes</button>
+          <button class="btn-ghost shrink" data-goto="media" type="button">Manage media</button>
+          <button class="btn-ghost shrink" data-goto="health" type="button">Website health</button>
+        </div>
+      </div>
+      <div class="card"><h3>Recent activity</h3><ul class="activity" id="ovActivity"><li class="muted">Loading recent activity…</li></ul></div>
+      <div class="grid">
+        <div class="card"><h3>Analytics</h3><p class="help" style="margin:0">Not connected yet. Visitor numbers will appear here once analytics is set up — we never show made-up figures.</p></div>
+        <div class="card"><h3>Enquiries</h3><p class="help" style="margin:0">No enquiries yet. Your website takes enquiries on WhatsApp, so there is no enquiry inbox to check here.</p></div>
+      </div>
+    </section>
+
+    <!-- EDITOR -->
+    <section id="section-editor" class="hide">
+      <p class="help">Update your homepage content here. Everything you type is saved as a draft on this device only — your live website does not change until you preview and publish.</p>
+      <div class="card">
+        <h3>Homepage</h3>
+        <label for="announcement">Announcement bar (leave empty to hide)</label><input id="announcement" placeholder="e.g. January wedding dates open">
+        <label for="heading">Main heading</label><input id="heading">
+        <label for="headingAccent">Heading second line</label><input id="headingAccent">
+        <label for="heroText">Introduction text</label><textarea id="heroText"></textarea>
+      </div>
+      <div class="card">
+        <h3>Contact details</h3>
+        <label for="phone">Call / WhatsApp number</label><input id="phone" inputmode="tel">
+        <label for="instagram">Instagram handle (without @)</label><input id="instagram">
+        <label for="address">Address</label><textarea id="address"></textarea>
+        <label for="hours">Opening hours</label><input id="hours">
+      </div>
+      <div class="card"><h3>Services</h3><p class="help">What you offer, in the order customers see them.</p>
+        <div id="services"></div><button class="btn-ghost btn-small" id="addService" type="button">+ Add service</button></div>
+      <div class="card"><h3>Gallery photos</h3><p class="help">Replacing a photo keeps the same size and position on the website. You will see the new photo here before publishing.</p>
+        <div id="gallery"></div></div>
+      <div class="card"><h3>Hero photos</h3><p class="help">The large photos at the top of your homepage.</p>
+        <div id="heroPhotos"></div></div>
+      <div class="card"><h3>Testimonials</h3><p class="help">Kind words from families. This section appears on the website only when you add at least one.</p>
+        <div id="testimonials"></div><button class="btn-ghost btn-small" id="addTestimonial" type="button">+ Add testimonial</button></div>
+      <div class="card"><h3>Frequently asked questions</h3><p class="help">Answers customers ask again and again. This section appears only when you add at least one question.</p>
+        <div id="faqs"></div><button class="btn-ghost btn-small" id="addFaq" type="button">+ Add question</button></div>
+      <div class="card"><h3>Search appearance (SEO)</h3><p class="help">How your website is titled in Google results and when shared. This does not guarantee rankings — it just keeps your listing clear and complete.</p>
+        <label for="seoTitle">Page title</label><input id="seoTitle" maxlength="120">
+        <label for="seoDescription">Page description</label><textarea id="seoDescription" maxlength="300"></textarea>
+        <div class="small muted" id="seoState"></div>
+      </div>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn-ghost shrink" id="previewBtn" type="button">Preview changes</button>
+        <button class="btn-primary shrink" id="publishBtn" type="button">Publish changes</button>
+        <button class="btn-danger shrink" id="discardDraftBtn" type="button">Discard draft</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section id="section-media" class="hide">
+      <p class="help">Photos you have uploaded for the website. A photo still used on the live website cannot be deleted — replace it in the editor and publish first.</p>
+      <div class="card">
+        <div class="row">
+          <input id="mediaSearch" type="search" placeholder="Search photos by name…">
+          <label class="shrink" style="margin:0">Upload photo <input id="mediaUpload" type="file" accept="image/*" style="width:auto"></label>
+        </div>
+        <div class="status" id="mediaStatus"></div>
+      </div>
+      <div class="media-grid" id="mediaGrid"></div>
+      <div class="card hide" id="mediaEmpty"><h3>No photos yet</h3><p class="help" style="margin:0">Photos you upload in the editor or here will appear in this library.</p></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="section-history" class="hide">
+      <p class="help">Every publish is saved as a version. Restoring an old version publishes it again as a new version — nothing is ever erased, so you can always come back.</p>
+      <div class="card"><ul class="activity" id="historyList"><li class="muted">Loading versions…</li></ul>
+      <div class="status" id="historyStatus"></div></div>
+    </section>
+
+    <!-- HEALTH -->
+    <section id="section-health" class="hide">
+      <p class="help">Simple checks that your website is reachable and safe to publish to. Green is normal, yellow needs attention, red needs action.</p>
+      <div class="card"><div id="healthList" class="muted">Checking…</div>
+      <div style="height:12px"></div><button class="btn-ghost btn-small" id="healthRefresh" type="button">Check again</button>
+      <div class="status" id="healthStatus"></div></div>
+      <div class="grid">
+        <div class="card"><h3>Domain &amp; SSL</h3><p class="help" style="margin:0">Not connected yet. Once your own domain is connected, its expiry and security certificate status will show here.</p></div>
+        <div class="card"><h3>Analytics &amp; enquiries</h3><p class="help" style="margin:0">Not connected yet. No visitor or enquiry numbers are shown until real tracking is set up.</p></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="section-settings" class="hide">
+      <p class="help">Your website details and how this dashboard keeps it safe.</p>
+      <div class="card"><h3>Website</h3>
+        <p class="small muted">Live website: <a href="https://events-by-yash.onrender.com/" target="_blank" rel="noopener">https://events-by-yash.onrender.com/</a></p>
+        <p class="small muted">Dashboard: this page. Bookmark it on your phone for quick updates. First open after a while can take about a minute to wake up.</p>
+      </div>
+      <div class="card"><h3>Password</h3>
+        <p class="help">There is one client login for this dashboard. To change the password, your developer updates it in the hosting settings (Render → events-by-yash-dashboard → Environment → ADMIN_PASSWORD), then shares the new password with you directly — never by chat screenshot or public link.</p>
+      </div>
+      <div class="card"><h3>How your website is protected</h3>
+        <p class="help" style="margin:0">You can only edit approved content — text, photos, services, testimonials, FAQs and contact details. Layout, colours and code are locked, so a routine edit cannot break the design. Drafts never touch the live site, publishing asks for confirmation, and every published version can be restored.</p>
+      </div>
+      <button class="btn-ghost" id="logoutBtn" type="button">Log out</button>
+    </section>
+  </main>
 </div>
-<div class="card"><h3 style="margin:0">Services</h3><div id="services"></div>
-<button class="ghost small" id="addService" type="button">+ Add service</button></div>
-<div class="card"><h3 style="margin:0">Gallery photos</h3>
-<p class="sub">Upload replaces that gallery photo on the live site after Publish.</p><div id="gallery"></div></div>
-<div class="card"><h3 style="margin:0">Hero photos</h3><div id="heroPhotos"></div></div>
-<button class="publish" id="publishBtn" type="button">Publish to live website</button>
-<div class="status" id="status"></div>
-</div>
-</div>
+
+<div id="modalBack" class="modal-back hide"><div class="modal" id="modalBox"></div></div>
 <script>
 "use strict";
+var SITE_URL="https://events-by-yash.onrender.com/";
 var token=sessionStorage.getItem("ebyToken")||"";
+var liveContent=null, historyCache=[], mediaCache=[], healthCache=null;
 var $=function(id){return document.getElementById(id)};
+var FIELDS=["announcement","heading","headingAccent","heroText","phone","instagram","address","hours","seoTitle","seoDescription"];
+var LABELS={announcement:"Announcement bar",heading:"Main heading",headingAccent:"Heading second line",heroText:"Introduction text",phone:"Phone / WhatsApp",instagram:"Instagram",address:"Address",hours:"Opening hours",seoTitle:"Search title",seoDescription:"Search description",services:"Services",gallery:"Gallery photos",heroPhotos:"Hero photos",testimonials:"Testimonials",faqs:"FAQs"};
 var DEFAULTS={announcement:"",heading:"Luxury decor,",headingAccent:"beautifully designed",
 heroText:"We plan weddings, haldi, birthdays and corporate events across Hyderabad and nearby. You bring the occasion, we bring the stage, the flowers and the light.",
 phone:"+91 97001 23541",instagram:"events__by__yash",
 address:"No 4, 1-4-2/4/5/114, Nageshwara Colony Rd, beside SRL Colony Main Road, Sri Nageshwar Nagar Colony arch, Kothapet, Hyderabad 500102",
 hours:"Open every day, 9 AM to 9 PM",
+seoTitle:"Events by Yash — Event Planner Since 2016, Kothapet Hyderabad",
+seoDescription:"Events by Yash, event planner since 2016 in Kothapet Hyderabad. Weddings, haldi, birthdays and corporate events. Luxury decor beautifully designed.",
 services:[["Wedding and mandap decor","Stage, mandap, drapes and fresh flowers designed around your colours and your hall."],
 ["Haldi and pre-wedding functions","Colour canopies, seating, walkways and photo corners for haldi and other pre-wedding days."],
 ["Birthday decor","Theme backdrops, name boards, balloon arches and cake table styling for every age."],
@@ -69,57 +230,324 @@ services:[["Wedding and mandap decor","Stage, mandap, drapes and fresh flowers d
 ["Sound arrangements","Speakers and sound for ceremonies, speeches and the dance floor, set up and handled by us."],
 ["Catering and party rentals","Food counters and party rental items arranged through our trusted local partners."]].map(function(s){return{name:s[0],desc:s[1]}}),
 gallery:["Wedding stage","Haldi walkway","50th birthday","Welcome backdrop","Reception night","Haldi, green and gold","Floral entrance","Draped stage","Birthday board","Birthday stage"].map(function(c){return{caption:c,url:""}}),
-heroPhotos:["Wedding stage","Haldi celebration","Reception night","Welcome decor"].map(function(c){return{caption:c,url:""}})};
+heroPhotos:["Wedding stage","Haldi celebration","Reception night","Welcome decor"].map(function(c){return{caption:c,url:""}}),
+testimonials:[],faqs:[]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function api(path,opts){opts=opts||{};opts.headers=Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{},opts.headers||{});
- return fetch(path,opts).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Error "+r.status));return j})})}
-function setStatus(el,msg,cls){el.textContent=msg;el.className="status "+(cls||"")}
-$("loginBtn").onclick=function(){
- setStatus($("loginStatus"),"Logging in… (first open can take about a minute while the dashboard wakes up)");
- api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})})
- .then(function(j){token=j.token;sessionStorage.setItem("ebyToken",token);load()})
- .catch(function(e){setStatus($("loginStatus"),e.message,"err")});
-};
-function svcRow(s){var d=document.createElement("div");d.className="svc";
- d.innerHTML='<div class="row"><input class="sname" placeholder="Service name"><button class="ghost small shrink" type="button">Remove</button></div><label>Description</label><textarea class="sdesc"></textarea>';
- d.querySelector(".sname").value=s.name||"";d.querySelector(".sdesc").value=s.desc||"";
- d.querySelector("button").onclick=function(){d.remove()};return d}
-function galRow(g){var d=document.createElement("div");d.className="gal";d.dataset.url=g.url||"";
- d.innerHTML='<img alt=""><label>Caption</label><input class="gcap"><label>Replace photo</label><input type="file" accept="image/*">';
+ return fetch(path,opts).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Something went wrong ("+r.status+"). Please try again."));return j})})}
+function setStatus(el,msg,cls){el.textContent=msg||"";el.className="status "+(cls||"")}
+function fmtDate(iso){if(!iso)return"—";var d=new Date(iso);return isNaN(d)?"—":d.toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})}
+
+/* ---------- navigation ---------- */
+var TITLES={overview:"Overview",editor:"Website Editor",media:"Media Library",history:"Version History",health:"Website Health",settings:"Settings"};
+function goto(section){
+ document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.section===section)});
+ Object.keys(TITLES).forEach(function(k){$("section-"+k).classList.toggle("hide",k!==section)});
+ $("pageTitle").textContent=TITLES[section];$("searchResults").classList.add("hide");$("globalSearch").value="";
+ if(section==="media")loadMedia(); if(section==="history")loadHistory(); if(section==="health")loadHealth();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".navbtn").forEach(function(b){b.onclick=function(){goto(b.dataset.section)}});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){goto(b.dataset.goto)}});
+
+/* ---------- editor rows ---------- */
+function rowShell(html){var d=document.createElement("div");d.className="item";d.innerHTML=html;
+ d.querySelector(".remove").onclick=function(){d.remove();onEdit()};return d}
+function svcRow(s){var d=rowShell('<div class="row"><input class="sname" placeholder="Service name"><button class="btn-danger btn-small shrink remove" type="button">Remove</button></div><label>Description</label><textarea class="sdesc"></textarea>');
+ d.querySelector(".sname").value=s.name||"";d.querySelector(".sdesc").value=s.desc||"";return d}
+function galRow(g){var d=document.createElement("div");d.className="item";d.dataset.url=g.url||"";
+ d.innerHTML='<img class="thumb" alt=""><label>Caption</label><input class="gcap"><label>Replace photo</label><input type="file" accept="image/*">';
  var img=d.querySelector("img");if(g.url){img.src=g.url;img.style.display="block"}
  d.querySelector(".gcap").value=g.caption||"";
  d.querySelector('input[type=file]').onchange=function(ev){var f=ev.target.files[0];if(!f)return;
   setStatus($("status"),"Resizing and uploading photo…");
   resize(f).then(function(dataUrl){return api("/api/upload",{method:"POST",body:JSON.stringify({dataUrl:dataUrl})})})
-  .then(function(j){d.dataset.url=j.url;img.src=j.url;img.style.display="block";
-   setStatus($("status"),"Photo uploaded. Press Publish to put it on the live website.","ok")})
+  .then(function(j){d.dataset.url=j.url;img.src=j.url;img.style.display="block";onEdit();
+   setStatus($("status"),"Photo uploaded as a draft change. Preview, then publish to put it on the live website.","ok")})
   .catch(function(e){setStatus($("status"),e.message,"err")})};
  return d}
+function testiRow(t){var d=rowShell('<label>Customer name</label><input class="tname" placeholder="e.g. Priya, Kothapet"><label>What they said</label><textarea class="ttext"></textarea><div style="height:10px"></div><button class="btn-danger btn-small remove" type="button">Remove testimonial</button>');
+ d.querySelector(".tname").value=t.name||"";d.querySelector(".ttext").value=t.text||"";return d}
+function faqRow(f){var d=rowShell('<label>Question</label><input class="fq" placeholder="e.g. Do you travel outside Hyderabad?"><label>Answer</label><textarea class="fa"></textarea><div style="height:10px"></div><button class="btn-danger btn-small remove" type="button">Remove question</button>');
+ d.querySelector(".fq").value=f.question||"";d.querySelector(".fa").value=f.answer||"";return d}
 function resize(file){return new Promise(function(resolve,reject){
  var img=new Image();img.onload=function(){var max=1400,sc=Math.min(1,max/Math.max(img.width,img.height));
   var c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",0.82))};
- img.onerror=reject;img.src=URL.createObjectURL(file)})}
-function fill(c){["announcement","heading","headingAccent","heroText","phone","instagram","address","hours"]
- .forEach(function(f){$(f).value=c[f]||""});
- var sv=$("services");sv.innerHTML="";(c.services||[]).forEach(function(s){sv.appendChild(svcRow(s))});
- var ga=$("gallery");ga.innerHTML="";(c.gallery||[]).forEach(function(g){ga.appendChild(galRow(g))});
- var hp=$("heroPhotos");hp.innerHTML="";(c.heroPhotos||[]).forEach(function(g){hp.appendChild(galRow(g))});
- $("loginCard").classList.add("hide");$("dash").classList.remove("hide")}
-function load(){api("/api/content").then(function(j){fill(j.content||DEFAULTS);
- setStatus($("status"),j.content?"Loaded current live content.":"Loaded original content. Publish once to activate.")})
- .catch(function(e){if(/Login/.test(e.message)){token="";sessionStorage.removeItem("ebyToken")}
-  setStatus($("loginStatus"),e.message,"err")})}
-$("addService").onclick=function(){$("services").appendChild(svcRow({name:"",desc:""}))};
-function collect(){var c={};["announcement","heading","headingAccent","heroText","phone","instagram","address","hours"]
- .forEach(function(f){c[f]=$(f).value.trim()});
- c.services=[].map.call(document.querySelectorAll("#services .svc"),function(d){
-  return{name:d.querySelector(".sname").value.trim(),desc:d.querySelector(".sdesc").value.trim()}}).filter(function(s){return s.name});
- var gal=function(sel){return[].map.call(document.querySelectorAll(sel+" .gal"),function(d){
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);resolve(c.toDataURL("image/jpeg",0.82))};
+ img.onerror=function(){reject(new Error("That image could not be read. Please try a JPG or PNG photo."))};
+ img.src=URL.createObjectURL(file)})}
+function fill(c){
+ FIELDS.forEach(function(f){$(f).value=c[f]||""});
+ var put=function(id,rows,fn){var el=$(id);el.innerHTML="";(rows||[]).forEach(function(r){el.appendChild(fn(r))})};
+ put("services",c.services,svcRow);put("gallery",c.gallery,galRow);put("heroPhotos",c.heroPhotos,galRow);
+ put("testimonials",c.testimonials,testiRow);put("faqs",c.faqs,faqRow);updateSeoState();
+}
+function collect(){var c={};FIELDS.forEach(function(f){c[f]=$(f).value.trim()});
+ c.services=[].map.call(document.querySelectorAll("#services .item"),function(d){
+  return{name:d.querySelector(".sname").value.trim(),desc:d.querySelector(".sdesc").value.trim()}});
+ var gal=function(sel){return[].map.call(document.querySelectorAll(sel+" .item"),function(d){
   return{caption:d.querySelector(".gcap").value.trim(),url:d.dataset.url||""}})};
- c.gallery=gal("#gallery");c.heroPhotos=gal("#heroPhotos");return c}
-$("publishBtn").onclick=function(){setStatus($("status"),"Publishing…");
- api("/api/publish",{method:"POST",body:JSON.stringify({content:collect()})})
- .then(function(){setStatus($("status"),"Published. The live website now shows these changes — refresh it to see.","ok")})
- .catch(function(e){setStatus($("status"),e.message,"err")})};
+ c.gallery=gal("#gallery");c.heroPhotos=gal("#heroPhotos");
+ c.testimonials=[].map.call(document.querySelectorAll("#testimonials .item"),function(d){
+  return{name:d.querySelector(".tname").value.trim(),text:d.querySelector(".ttext").value.trim()}});
+ c.faqs=[].map.call(document.querySelectorAll("#faqs .item"),function(d){
+  return{question:d.querySelector(".fq").value.trim(),answer:d.querySelector(".fa").value.trim()}});
+ return c}
+function normalize(c){var o={};FIELDS.forEach(function(f){o[f]=String((c&&c[f])||"").trim()});
+ ["services","gallery","heroPhotos","testimonials","faqs"].forEach(function(k){o[k]=(c&&c[k])||[]});return o}
+function changedFields(draft){if(!liveContent)return Object.keys(LABELS);
+ var a=normalize(liveContent),b=normalize(draft);
+ return Object.keys(LABELS).filter(function(k){return JSON.stringify(a[k])!==JSON.stringify(b[k])})}
+function validate(c){var errors=[],warnings=[];
+ if(!c.heading)errors.push("Main heading is empty. Add a heading before publishing.");
+ if(c.phone.replace(/\D/g,"").length<10)errors.push("Phone / WhatsApp number looks incomplete. Add a valid number with at least 10 digits.");
+ if(c.instagram&&!/^[A-Za-z0-9._]{1,60}$/.test(c.instagram))errors.push("Instagram handle looks invalid. Use only letters, numbers, dots and underscores, without @.");
+ c.services.forEach(function(s,i){if(!s.name&&s.desc)errors.push("Service "+(i+1)+" has a description but no name. Add the name or remove that service.")});
+ if(!c.services.some(function(s){return s.name}))warnings.push("No services are listed. Customers will see an empty services section.");
+ c.testimonials.forEach(function(t,i){if((t.name&&!t.text)||(!t.name&&t.text))errors.push("Testimonial "+(i+1)+" needs both a name and the review text, or remove it.")});
+ c.faqs.forEach(function(f,i){if((f.question&&!f.answer)||(!f.question&&f.answer))errors.push("FAQ "+(i+1)+" needs both a question and an answer, or remove it.")});
+ if(c.gallery.concat(c.heroPhotos).some(function(g){return g.url&&!g.caption}))warnings.push("A replaced photo has no caption. Add a short caption so customers know what it shows.");
+ if(!c.seoTitle||!c.seoDescription)warnings.push("Search title or description is missing. Your Google listing will look incomplete.");
+ return{errors:errors,warnings:warnings}}
+function updateSeoState(){var t=$("seoTitle").value.trim(),d=$("seoDescription").value.trim();
+ $("seoState").textContent=(t&&d)?"Search listing looks complete.":(!t&&!d)?"Add a title and description so your Google listing is clear.":"One of title / description is still missing."}
+</script>
+<script>
+"use strict";
+/* ---------- draft safety ---------- */
+var DRAFT_KEY="ebyDraftV2";
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({content:collect(),savedAt:new Date().toISOString()}))}catch(e){}}
+function readDraft(){try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||"null")}catch(e){return null}}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY)}catch(e){}$("draftNotice").classList.add("hide")}
+function hasPending(){return liveContent&&changedFields(collect()).length>0}
+function refreshPending(){var pending=hasPending();
+ $("ovPending").textContent=pending?"Yes — draft saved":"None";
+ $("ovPendingDetail").textContent=pending?"Preview and publish when ready. Live site is unchanged.":"Your website is up to date.";
+ $("sideDraftState").textContent=pending?"Unpublished draft changes saved.":"No unpublished changes."}
+function onEdit(){saveDraft();updateSeoState();refreshPending()}
+document.getElementById("section-editor").addEventListener("input",onEdit);
+window.addEventListener("beforeunload",function(e){if(hasPending()){e.preventDefault();e.returnValue=""}});
+$("addService").onclick=function(){$("services").appendChild(svcRow({name:"",desc:""}));onEdit()};
+$("addTestimonial").onclick=function(){$("testimonials").appendChild(testiRow({name:"",text:""}));onEdit()};
+$("addFaq").onclick=function(){$("faqs").appendChild(faqRow({question:"",answer:""}));onEdit()};
+$("discardDraftBtn").onclick=function(){
+ if(!hasPending()){setStatus($("status"),"There is no draft to discard. Your website is up to date.");return}
+ if(!confirm("Discard your unpublished draft changes? Your live website will stay exactly as it is now."))return;
+ clearDraft();fill(normalize(liveContent||DEFAULTS));refreshPending();
+ setStatus($("status"),"Draft discarded. The editor now shows the live website content.","ok")};
+
+/* ---------- modal ---------- */
+function openModal(html){$("modalBox").innerHTML=html;$("modalBack").classList.remove("hide")}
+function closeModal(){$("modalBack").classList.add("hide");$("modalBox").innerHTML=""}
+$("modalBack").addEventListener("click",function(e){if(e.target===$("modalBack"))closeModal()});
+function summaryHtml(c){
+ var li=function(t){return "<li>"+esc(t)+"</li>"};
+ var services=c.services.filter(function(s){return s.name}).map(function(s){return s.name}).join(", ")||"None";
+ return "<ul class='diff'>"
+  +li("Announcement: "+(c.announcement||"(hidden)"))
+  +li("Heading: "+c.heading+" "+c.headingAccent)
+  +li("Introduction: "+c.heroText)
+  +li("Services: "+services)
+  +li("Testimonials: "+c.testimonials.filter(function(t){return t.name&&t.text}).length+" shown")
+  +li("FAQs: "+c.faqs.filter(function(f){return f.question&&f.answer}).length+" shown")
+  +li("Phone / WhatsApp: "+c.phone+" · Instagram: @"+c.instagram)
+  +li("Address: "+c.address+" · Hours: "+c.hours)
+  +li("Search title: "+(c.seoTitle||"(missing)"))
+  +"</ul>"}
+function diffHtml(changed){
+ if(!changed.length)return "<p class='ok'>No changes compared with the live website.</p>";
+ return "<h3>What will change</h3><ul class='diff'>"+changed.map(function(k){return "<li>"+esc(LABELS[k])+" will be updated</li>"}).join("")+"</ul>"}
+function issuesHtml(v){
+ var h="";
+ if(v.errors.length)h+="<h3 class='err'>Fix these before publishing</h3><ul class='diff'>"+v.errors.map(function(e){return "<li class='err'>"+esc(e)+"</li>"}).join("")+"</ul>";
+ if(v.warnings.length)h+="<h3 class='warn'>Worth checking</h3><ul class='diff'>"+v.warnings.map(function(w){return "<li class='warn'>"+esc(w)+"</li>"}).join("")+"</ul>";
+ return h}
+function showPreview(){
+ var draft=collect(),changed=changedFields(draft),v=validate(draft);
+ openModal("<h2>Preview your changes</h2><p class='help'>Below is your current live website. Under it is a summary of your draft — the live site changes only after you publish, and can take a few minutes to refresh for customers.</p>"
+  +"<iframe title='Live website preview' src='"+SITE_URL+"'></iframe>"
+  +"<h3 style='margin-top:18px'>Your draft</h3>"+summaryHtml(draft)+diffHtml(changed)+issuesHtml(v)
+  +"<div class='row' style='justify-content:flex-start;margin-top:16px'>"
+  +"<button class='btn-primary shrink' id='modalPublish' type='button' "+(v.errors.length||!changed.length?"disabled":"")+">Publish these changes</button>"
+  +"<button class='btn-ghost shrink' id='modalClose' type='button'>Keep editing</button></div>"
+  +"<div class='status' id='modalStatus'></div>");
+ $("modalClose").onclick=closeModal;
+ var mp=$("modalPublish");if(mp)mp.onclick=function(){confirmPublish(draft,changed,v)};
+}
+function confirmPublish(draft,changed,v){
+ openModal("<h2>Publish to your live website?</h2><p class='help'>Customers will see these changes a few minutes after publishing. The previous version stays saved in Version History, so you can restore it anytime.</p>"
+  +diffHtml(changed)+issuesHtml(v)
+  +"<div class='row' style='justify-content:flex-start;margin-top:16px'>"
+  +"<button class='btn-primary shrink' id='confirmPublishBtn' type='button'>Yes, publish now</button>"
+  +"<button class='btn-ghost shrink' id='modalClose' type='button'>Not yet</button></div>"
+  +"<div class='status' id='modalStatus'></div>");
+ $("modalClose").onclick=closeModal;
+ $("confirmPublishBtn").onclick=function(){
+  this.disabled=true;setStatus($("modalStatus"),"Publishing…");
+  api("/api/publish",{method:"POST",body:JSON.stringify({content:draft})})
+  .then(function(j){liveContent=Object.assign({},draft,{publishedAt:j.publishedAt});clearDraft();refreshPending();refreshOverview();
+   openModal("<h2>Published successfully</h2><p class='help'>Your live website updates in about a minute (sometimes a few minutes while caches refresh). Open it and refresh to see your changes.</p>"
+    +"<div class='row' style='justify-content:flex-start'><a class='btn-primary shrink' style='padding:10px 18px;border-radius:9px;text-decoration:none' href='"+SITE_URL+"' target='_blank' rel='noopener'>View live website</a>"
+    +"<button class='btn-ghost shrink' id='modalClose' type='button'>Done</button></div>");
+   $("modalClose").onclick=closeModal;
+   setStatus($("status"),"Published. The live website updates in about a minute.","ok")})
+  .catch(function(e){setStatus($("modalStatus"),e.message,"err");var b=$("confirmPublishBtn");if(b)b.disabled=false});
+ };
+}
+$("previewBtn").onclick=showPreview;$("ovPreview").onclick=showPreview;
+$("publishBtn").onclick=showPreview;$("ovPublish").onclick=showPreview;
+</script>
+<script>
+"use strict";
+/* ---------- overview / health / history ---------- */
+function activityHtml(versions){
+ if(!versions.length)return "<li class='muted'>No publishes yet. Your first publish will appear here.</li>";
+ return versions.slice(0,6).map(function(v){
+  var label=/Restore/.test(v.message)?"Previous version restored":/photo/i.test(v.message)?"Photo uploaded":"Website content published";
+  return "<li><span>"+esc(label)+"<br><span class='small muted'>"+esc(v.message)+"</span></span><span class='small muted'>"+esc(fmtDate(v.date))+"</span></li>"}).join("")}
+function refreshOverview(){
+ if(liveContent&&liveContent.publishedAt)$("ovPublished").textContent=fmtDate(liveContent.publishedAt);
+ refreshPending();
+ api("/api/health-check").then(function(h){healthCache=h;
+  var word=h.overall==="green"?"Live and healthy":h.overall==="yellow"?"Live, needs attention":"Needs action";
+  $("ovStatus").innerHTML="<span class='dot "+h.overall+"'></span>"+word;
+  var site=h.checks.filter(function(c){return c.key==="website"})[0];
+  $("ovStatusDetail").textContent=site?site.detail:"";
+  if(h.lastPublished)$("ovPublished").textContent=fmtDate(h.lastPublished);
+ }).catch(function(){$("ovStatus").innerHTML="<span class='dot yellow'></span>Could not check";
+  $("ovStatusDetail").textContent="Status check failed. Your website may still be fine — try Website Health."});
+ api("/api/history").then(function(j){historyCache=j.versions||[];
+  $("ovActivity").innerHTML=activityHtml(historyCache);
+  if(!$("ovPublished").textContent||$("ovPublished").textContent==="—")
+   if(historyCache[0])$("ovPublished").textContent=fmtDate(historyCache[0].date);
+ }).catch(function(){$("ovActivity").innerHTML="<li class='muted'>Recent activity could not be loaded.</li>"});
+}
+function loadHealth(){
+ $("healthList").innerHTML="<span class='muted'>Checking…</span>";
+ api("/api/health-check").then(function(h){healthCache=h;
+  $("healthList").innerHTML=h.checks.map(function(c){
+   return "<div style='padding:11px 0;border-bottom:1px solid var(--border)'><span class='dot "+c.status+"'></span><b>"+esc(c.label)+"</b>"
+    +" <span class='badge'>"+(c.status==="green"?"Normal":c.status==="yellow"?"Attention":"Action needed")+"</span>"
+    +"<div class='small muted' style='margin-top:4px'>"+esc(c.detail)+"</div></div>"}).join("")
+   +"<p class='small muted' style='margin:12px 0 0'>Last published: "+esc(fmtDate(h.lastPublished))+" · Checked: "+esc(fmtDate(h.checkedAt))+"</p>";
+  setStatus($("healthStatus"),"");
+ }).catch(function(e){$("healthList").innerHTML="";setStatus($("healthStatus"),e.message,"err")});
+}
+$("healthRefresh").onclick=loadHealth;
+function loadHistory(){
+ api("/api/history").then(function(j){historyCache=j.versions||[];
+  if(!historyCache.length){$("historyList").innerHTML="<li class='muted'>No versions yet. Publish once and your first recoverable version appears here.</li>";return}
+  $("historyList").innerHTML=historyCache.map(function(v,i){
+   return "<li><span>"+esc(v.message)+(i===0?" <span class='badge'>Current</span>":"")
+    +"<br><span class='small muted'>"+esc(fmtDate(v.date))+" · version "+esc(v.sha.slice(0,7))+"</span></span>"
+    +"<button class='btn-ghost btn-small shrink' data-view='"+esc(v.sha)+"' type='button'>View</button></li>"}).join("");
+  document.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){viewVersion(b.dataset.view)}});
+  setStatus($("historyStatus"),"");
+ }).catch(function(e){setStatus($("historyStatus"),e.message,"err")});
+}
+function viewVersion(sha){
+ setStatus($("historyStatus"),"Loading that version…");
+ api("/api/version?sha="+encodeURIComponent(sha)).then(function(j){
+  var c=normalize(j.content);
+  openModal("<h2>Version "+esc(sha.slice(0,7))+"</h2><p class='help'>This is what the website content looked like in that version. Restoring publishes it again as a new version — your current version stays saved too.</p>"
+   +summaryHtml(c)
+   +"<div class='row' style='justify-content:flex-start;margin-top:16px'>"
+   +"<button class='btn-primary shrink' id='restoreBtn' type='button'>Restore this version</button>"
+   +"<button class='btn-ghost shrink' id='modalClose' type='button'>Close</button></div>"
+   +"<div class='status' id='modalStatus'></div>");
+  $("modalClose").onclick=closeModal;setStatus($("historyStatus"),"");
+  $("restoreBtn").onclick=function(){
+   if(!confirm("Restore this version to your live website? Your current version remains saved in history."))return;
+   this.disabled=true;setStatus($("modalStatus"),"Restoring…");
+   api("/api/restore",{method:"POST",body:JSON.stringify({sha:sha})})
+   .then(function(){closeModal();clearDraft();load(true);
+    setStatus($("historyStatus"),"Version restored and published. The live website updates in about a minute.","ok")})
+   .catch(function(e){setStatus($("modalStatus"),e.message,"err")});
+  };
+ }).catch(function(e){setStatus($("historyStatus"),e.message,"err")});
+}
+
+/* ---------- media ---------- */
+function usedUrls(){var s={};var c=collect();
+ c.gallery.concat(c.heroPhotos).forEach(function(g){if(g.url)s[g.url]=true});
+ if(liveContent)normalize(liveContent).gallery.concat(normalize(liveContent).heroPhotos)
+  .forEach(function(g){if(g.url)s[g.url]=true});
+ return s}
+function renderMedia(){
+ var q=($("mediaSearch").value||"").toLowerCase(),used=usedUrls();
+ var list=mediaCache.filter(function(m){return m.name.toLowerCase().indexOf(q)!==-1});
+ $("mediaEmpty").classList.toggle("hide",mediaCache.length>0);
+ $("mediaGrid").innerHTML=list.map(function(m){
+  var isUsed=!!used[m.url],kb=m.size?Math.round(m.size/1024)+" KB":"";
+  return "<div class='media-card'><img src='"+esc(m.url)+"' alt=''><div class='meta'>"+esc(m.name)+"<br>"+kb
+   +" <span class='badge"+(isUsed?" used":"")+"'>"+(isUsed?"Used on website":"Not used")+"</span>"
+   +"<div class='row' style='margin-top:10px;justify-content:flex-start'>"
+   +"<button class='btn-ghost btn-small shrink' data-copy='"+esc(m.url)+"' type='button'>Copy link</button>"
+   +"<button class='btn-danger btn-small shrink' data-del='"+esc(m.path)+"' type='button' "+(isUsed?"disabled title='Still used on the website'":"")+">Delete</button>"
+   +"</div></div></div>"}).join("")
+  ||(mediaCache.length?"<p class='muted'>No photos match your search.</p>":"");
+ document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){
+  var done=function(){setStatus($("mediaStatus"),"Photo link copied.","ok")};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.copy).then(done,function(){prompt("Copy this photo link:",b.dataset.copy)});
+  else prompt("Copy this photo link:",b.dataset.copy)}});
+ document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+  if(!confirm("Delete this unused photo permanently? This cannot be undone."))return;
+  api("/api/media",{method:"DELETE",body:JSON.stringify({path:b.dataset.del})})
+  .then(function(){setStatus($("mediaStatus"),"Photo deleted.","ok");loadMedia()})
+  .catch(function(e){setStatus($("mediaStatus"),e.message,"err")})}});
+}
+function loadMedia(){
+ api("/api/media").then(function(j){mediaCache=j.media||[];renderMedia()})
+ .catch(function(e){setStatus($("mediaStatus"),e.message,"err")});
+}
+$("mediaSearch").addEventListener("input",renderMedia);
+$("mediaUpload").addEventListener("change",function(ev){var f=ev.target.files[0];if(!f)return;
+ setStatus($("mediaStatus"),"Resizing and uploading photo…");
+ resize(f).then(function(dataUrl){return api("/api/upload",{method:"POST",body:JSON.stringify({dataUrl:dataUrl})})})
+ .then(function(){setStatus($("mediaStatus"),"Photo added to your media library. Use it from the editor when ready.","ok");loadMedia()})
+ .catch(function(e){setStatus($("mediaStatus"),e.message,"err")});
+ ev.target.value=""});
+
+/* ---------- global search ---------- */
+$("globalSearch").addEventListener("input",function(){
+ var q=this.value.trim().toLowerCase(),box=$("searchResults");
+ if(!q){box.classList.add("hide");return}
+ var hits=Object.keys(TITLES).filter(function(k){return TITLES[k].toLowerCase().indexOf(q)!==-1});
+ var mediaHits=mediaCache.filter(function(m){return m.name.toLowerCase().indexOf(q)!==-1}).slice(0,5);
+ box.innerHTML="<h3>Search results</h3>"
+  +(hits.length?hits.map(function(k){return "<div style='padding:8px 0'><button class='btn-ghost btn-small' data-search-goto='"+k+"' type='button'>"+esc(TITLES[k])+"</button></div>"}).join(""):"")
+  +(mediaHits.length?mediaHits.map(function(m){return "<div class='small muted' style='padding:6px 0'>Photo: "+esc(m.name)+"</div>"}).join(""):"")
+  +(!hits.length&&!mediaHits.length?"<p class='help' style='margin:0'>Nothing matches. Try “editor”, “media” or a photo name.</p>":"");
+ box.classList.remove("hide");
+ box.querySelectorAll("[data-search-goto]").forEach(function(b){b.onclick=function(){goto(b.dataset.searchGoto)}});
+});
+
+/* ---------- login / load ---------- */
+function showApp(){$("loginView").classList.add("hide");$("appView").classList.remove("hide")}
+function load(keepSection){
+ return api("/api/content").then(function(j){
+  liveContent=j.content||Object.assign({},DEFAULTS);
+  var draft=readDraft();
+  if(draft&&draft.content&&JSON.stringify(normalize(draft.content))!==JSON.stringify(normalize(liveContent))){
+   fill(normalize(draft.content));
+   $("draftNotice").innerHTML="We restored your unpublished draft from "+esc(fmtDate(draft.savedAt))
+    +". Your live website has not changed. Preview and publish when ready, or discard the draft in the editor.";
+   $("draftNotice").classList.remove("hide");
+  }else{fill(normalize(liveContent));if(draft)clearDraft()}
+  showApp();if(!keepSection)goto("overview");refreshOverview();
+  setStatus($("status"),j.content?"Loaded current live content.":"Loaded original content. Publish once to activate.");
+ }).catch(function(e){
+  if(/Login/.test(e.message)){token="";sessionStorage.removeItem("ebyToken");
+   $("appView").classList.add("hide");$("loginView").classList.remove("hide")}
+  setStatus($("loginStatus"),e.message,"err")});
+}
+$("loginBtn").onclick=function(){
+ setStatus($("loginStatus"),"Logging in… first open can take about a minute while the dashboard wakes up.");
+ api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})})
+ .then(function(j){token=j.token;sessionStorage.setItem("ebyToken",token);$("password").value="";load()})
+ .catch(function(e){setStatus($("loginStatus"),e.message,"err")});
+};
+$("password").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=function(){token="";sessionStorage.removeItem("ebyToken");location.reload()};
 if(token)load();
 </script></body></html>

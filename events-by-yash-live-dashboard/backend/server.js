@@ -5,7 +5,7 @@
 //
 // Required env: ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN
 // Optional env: GITHUB_REPO (owner/repo), GITHUB_BRANCH, CONTENT_PATH,
-//               UPLOAD_DIR, GITHUB_API_BASE (tests), PORT
+//               UPLOAD_DIR, SITE_URL, GITHUB_API_BASE (tests), PORT
 "use strict";
 const http = require("http");
 const fs = require("fs");
@@ -20,6 +20,7 @@ const GITHUB_REPO = process.env.GITHUB_REPO || "exporterflow-cmyk/Rk";
 const GITHUB_BRANCH = process.env.GITHUB_BRANCH || "main";
 const CONTENT_PATH = process.env.CONTENT_PATH || "eventsbyyash/content.json";
 const UPLOAD_DIR = process.env.UPLOAD_DIR || "eventsbyyash/uploads";
+const SITE_URL = process.env.SITE_URL || "https://events-by-yash.onrender.com/";
 const API_BASE = (process.env.GITHUB_API_BASE || "https://api.github.com").replace(/\/$/, "");
 const ADMIN_HTML = fs.readFileSync(path.join(__dirname, "admin.html"), "utf8");
 
@@ -113,7 +114,7 @@ function cleanContent(c) {
     hours: str(c.hours, 120),
     services: (Array.isArray(c.services) ? c.services : []).slice(0, 20).map((s) => ({
       name: str(s && s.name, 90), desc: str(s && s.desc, 400),
-    })).filter((s) => s.name),
+    })),
     gallery: (Array.isArray(c.gallery) ? c.gallery : []).slice(0, 10).map((g) => ({
       caption: str(g && g.caption, 90),
       url: /^https:\/\/raw\.githubusercontent\.com\//.test(String((g && g.url) || "")) ? String(g.url) : "",
@@ -122,10 +123,41 @@ function cleanContent(c) {
       caption: str(g && g.caption, 90),
       url: /^https:\/\/raw\.githubusercontent\.com\//.test(String((g && g.url) || "")) ? String(g.url) : "",
     })),
+    seoTitle: str(c.seoTitle, 120),
+    seoDescription: str(c.seoDescription, 300),
+    testimonials: (Array.isArray(c.testimonials) ? c.testimonials : []).slice(0, 20).map((t) => ({
+      name: str(t && t.name, 80), text: str(t && t.text, 600),
+    })),
+    faqs: (Array.isArray(c.faqs) ? c.faqs : []).slice(0, 30).map((f) => ({
+      question: str(f && f.question, 200), answer: str(f && f.answer, 800),
+    })),
     publishedAt: new Date().toISOString(),
   };
-  if (!out.heading || !out.phone) throw new Error("heading and phone are required");
+  for (const sv of out.services) if (!sv.name && sv.desc) throw (() => { const e = new Error("A service has a description but no name. Add the service name or remove that service."); e.status = 400; return e; })();
+  out.services = out.services.filter((sv) => sv.name);
+  const bad = (msg) => { const e = new Error(msg); e.status = 400; return e; };
+  if (!out.heading.trim()) throw bad("Please add a main heading before publishing.");
+  if (out.phone.replace(/\D/g, "").length < 10) throw bad("Please add a valid phone / WhatsApp number (at least 10 digits).");
+  if (out.instagram && !/^[A-Za-z0-9._]{1,60}$/.test(out.instagram)) throw bad("Instagram handle looks invalid. Use only letters, numbers, dots and underscores, without @.");
+  for (const t of out.testimonials) if ((t.name && !t.text) || (!t.name && t.text)) throw bad("Each testimonial needs both a name and the review text, or remove it.");
+  for (const f of out.faqs) if ((f.question && !f.answer) || (!f.question && f.answer)) throw bad("Each FAQ needs both a question and an answer, or remove it.");
+  out.testimonials = out.testimonials.filter((t) => t.name && t.text);
+  out.faqs = out.faqs.filter((f) => f.question && f.answer);
   return out;
+}
+
+
+async function readContentAt(ref) {
+  const r = await gh(`/repos/${GITHUB_REPO}/contents/${CONTENT_PATH}?ref=${encodeURIComponent(ref)}`);
+  if (r.status === 404) return null;
+  if (r.status !== 200 || !r.json || !r.json.content) { const e = new Error("Could not read that version. Please try again."); e.status = 502; throw e; }
+  return JSON.parse(Buffer.from(r.json.content, "base64").toString("utf8"));
+}
+function usedMediaUrls(content) {
+  const urls = new Set();
+  for (const list of [(content && content.gallery) || [], (content && content.heroPhotos) || []])
+    for (const g of list) if (g && g.url) urls.add(g.url);
+  return urls;
 }
 
 const server = http.createServer(async (req, res) => {
@@ -167,7 +199,7 @@ const server = http.createServer(async (req, res) => {
       const name = "photo-" + Date.now() + "-" + crypto.randomBytes(3).toString("hex") + ".jpg";
       const filePath = UPLOAD_DIR + "/" + name;
       await putFile(filePath, m[1], "Dashboard photo upload " + name);
-      return send(res, 200, { url: rawUrl(filePath) });
+      return send(res, 200, { url: rawUrl(filePath), path: filePath, name });
     }
     if (req.method === "POST" && url.pathname === "/api/publish") {
       const body = JSON.parse(await readBody(req, 256 * 1024) || "{}");
@@ -176,9 +208,82 @@ const server = http.createServer(async (req, res) => {
       await putFile(CONTENT_PATH, base64, "Publish website content from dashboard");
       return send(res, 200, { ok: true, publishedAt: content.publishedAt, contentUrl: rawUrl(CONTENT_PATH) });
     }
+
+    if (req.method === "GET" && url.pathname === "/api/history") {
+      const r = await gh(`/repos/${GITHUB_REPO}/commits?path=${encodeURIComponent(CONTENT_PATH)}&sha=${encodeURIComponent(GITHUB_BRANCH)}&per_page=20`);
+      if (r.status !== 200 || !Array.isArray(r.json)) return send(res, 502, { error: "Could not load version history. Please try again." });
+      return send(res, 200, { versions: r.json.map((c) => ({
+        sha: c.sha,
+        message: String((c.commit && c.commit.message) || "").split("\n")[0],
+        date: (c.commit && c.commit.author && c.commit.author.date) || (c.commit && c.commit.committer && c.commit.committer.date) || null,
+      })) });
+    }
+    if (req.method === "GET" && url.pathname === "/api/version") {
+      const sha = url.searchParams.get("sha") || "";
+      if (!/^[0-9a-f]{7,40}$/i.test(sha)) return send(res, 400, { error: "That version reference is not valid." });
+      const content = await readContentAt(sha);
+      if (!content) return send(res, 404, { error: "That version could not be found." });
+      return send(res, 200, { sha, content });
+    }
+    if (req.method === "POST" && url.pathname === "/api/restore") {
+      const { sha } = JSON.parse(await readBody(req, 4096) || "{}");
+      if (!/^[0-9a-f]{7,40}$/i.test(String(sha || ""))) return send(res, 400, { error: "That version reference is not valid." });
+      const old = await readContentAt(sha);
+      if (!old) return send(res, 404, { error: "That version could not be found." });
+      const content = cleanContent(old); // re-validated; published as a NEW commit, history is never rewritten
+      const base64 = Buffer.from(JSON.stringify(content, null, 2)).toString("base64");
+      await putFile(CONTENT_PATH, base64, "Restore website version " + String(sha).slice(0, 7));
+      return send(res, 200, { ok: true, publishedAt: content.publishedAt, restoredFrom: sha });
+    }
+    if (req.method === "GET" && url.pathname === "/api/media") {
+      const r = await gh(`/repos/${GITHUB_REPO}/contents/${UPLOAD_DIR}?ref=${encodeURIComponent(GITHUB_BRANCH)}`);
+      if (r.status === 404) return send(res, 200, { media: [] });
+      if (r.status !== 200 || !Array.isArray(r.json)) return send(res, 502, { error: "Could not load the media library. Please try again." });
+      return send(res, 200, { media: r.json.filter((f) => f.type === "file").map((f) => ({
+        name: f.name, path: f.path, size: f.size, sha: f.sha,
+        url: f.download_url || rawUrl(f.path),
+      })) });
+    }
+    if (req.method === "DELETE" && url.pathname === "/api/media") {
+      const { path: filePath } = JSON.parse(await readBody(req, 4096) || "{}");
+      const clean = String(filePath || "");
+      if (!clean.startsWith(UPLOAD_DIR + "/") || clean.includes("..") || clean.slice(UPLOAD_DIR.length + 1).includes("/"))
+        return send(res, 400, { error: "That file is not in the media library." });
+      const current = await readContentAt(GITHUB_BRANCH).catch(() => null);
+      if (usedMediaUrls(current).has(rawUrl(clean)))
+        return send(res, 409, { error: "This photo is still used on the website. Replace it in the editor and publish first, then delete it." });
+      const sha = await getFileSha(clean);
+      if (!sha) return send(res, 404, { error: "That photo could not be found." });
+      const r = await gh(`/repos/${GITHUB_REPO}/contents/${clean}`, {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Delete unused dashboard photo " + clean.split("/").pop(), sha, branch: GITHUB_BRANCH }),
+      });
+      if (r.status !== 200) return send(res, 502, { error: "Could not delete that photo. Please try again." });
+      return send(res, 200, { ok: true });
+    }
+    if (req.method === "GET" && url.pathname === "/api/health-check") {
+      const checks = [];
+      const configured = Boolean(ADMIN_PASSWORD && SESSION_SECRET && GITHUB_TOKEN);
+      checks.push({ key: "dashboard", label: "Dashboard setup", status: configured ? "green" : "red",
+        detail: configured ? "Login and publishing are configured." : "Dashboard is missing required settings. Contact your developer." });
+      let lastPublished = null, contentOk = false;
+      try { const c = await readContentAt(GITHUB_BRANCH); contentOk = Boolean(c); lastPublished = (c && c.publishedAt) || null; } catch {}
+      checks.push({ key: "content", label: "Website content", status: contentOk ? "green" : "red",
+        detail: contentOk ? "Published content can be read safely." : "Published content could not be read. Publishing may fail — contact your developer." });
+      let siteOk = false, siteStatus = null;
+      try {
+        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+        const r = await fetch(SITE_URL, { signal: ctl.signal, redirect: "follow" }); clearTimeout(t);
+        siteStatus = r.status; siteOk = r.ok;
+      } catch {}
+      checks.push({ key: "website", label: "Live website", status: siteOk ? "green" : "red",
+        detail: siteOk ? "Your website is reachable for customers." : "Your website could not be reached just now. It may be waking up or down — check again in a minute." });
+      const overall = checks.some((c) => c.status === "red") ? "red" : checks.some((c) => c.status === "yellow") ? "yellow" : "green";
+      return send(res, 200, { overall, checks, lastPublished, siteUrl: SITE_URL, checkedAt: new Date().toISOString() });
+    }
     return send(res, 404, { error: "Not found" });
   } catch (e) {
-    return send(res, 500, { error: String(e && e.message ? e.message : e) });
+    return send(res, (e && e.status) || 500, { error: String(e && e.message ? e.message : e) });
   }
 });
 server.listen(PORT, () => console.log("EBY dashboard listening on " + PORT));

@@ -149,5 +149,57 @@
       var capEl = document.getElementById("heroCap");
       if (capEl && heroImgs[0]) capEl.textContent = heroImgs[0].dataset.cap;
     }
+    if (c.seoTitle) document.title = c.seoTitle;
+    if (c.seoDescription) {
+      var meta = document.querySelector('meta[name="description"]');
+      if (!meta) { meta = document.createElement("meta"); meta.setAttribute("name", "description"); document.head.appendChild(meta); }
+      meta.setAttribute("content", c.seoDescription);
+    }
+
+    function extraSection(id, eyebrow, title) {
+      var sec = document.createElement("section");
+      sec.id = id;
+      sec.style.cssText = "background:#f4f2ee;padding:72px 20px";
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "max-width:880px;margin:0 auto";
+      var head = document.createElement("div");
+      head.style.cssText = "text-align:center;margin-bottom:36px";
+      var eb = document.createElement("p"); eb.textContent = eyebrow;
+      eb.style.cssText = "color:#b08d4f;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin:0 0 8px";
+      var h = document.createElement("h2"); h.textContent = title;
+      h.style.cssText = "font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0;color:#151515";
+      head.appendChild(eb); head.appendChild(h); wrap.appendChild(head); sec.appendChild(wrap);
+      var anchor = document.getElementById("visit") || document.querySelector("footer");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
+      else document.body.appendChild(sec);
+      return wrap;
+    }
+    var testimonials = (Array.isArray(c.testimonials) ? c.testimonials : []).filter(function (t) { return t && t.name && t.text; });
+    if (testimonials.length) {
+      var tw = extraSection("testimonials", "Kind words", "What families say");
+      testimonials.forEach(function (t) {
+        var card = document.createElement("figure");
+        card.style.cssText = "background:#fff;border:1px solid rgba(21,21,21,.12);border-radius:18px;padding:26px 28px;margin:0 0 16px";
+        var q = document.createElement("blockquote"); q.textContent = t.text;
+        q.style.cssText = "margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;color:#3c3c3c;line-height:1.5";
+        var who = document.createElement("figcaption"); who.textContent = t.name;
+        who.style.cssText = "margin-top:12px;color:#b08d4f;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem";
+        card.appendChild(q); card.appendChild(who); tw.appendChild(card);
+      });
+    }
+    var faqs = (Array.isArray(c.faqs) ? c.faqs : []).filter(function (f) { return f && f.question && f.answer; });
+    if (faqs.length) {
+      var fw = extraSection("faqs", "Good to know", "Questions, answered");
+      faqs.forEach(function (f) {
+        var d = document.createElement("details");
+        d.style.cssText = "background:#fff;border:1px solid rgba(21,21,21,.12);border-radius:14px;padding:18px 22px;margin:0 0 12px";
+        var sum = document.createElement("summary"); sum.textContent = f.question;
+        sum.style.cssText = "cursor:pointer;font-weight:600;color:#151515";
+        var a = document.createElement("p"); a.textContent = f.answer;
+        a.style.cssText = "margin:10px 0 0;color:#3c3c3c";
+        d.appendChild(sum); d.appendChild(a); fw.appendChild(d);
+      });
+    }
+
   }
 })();
