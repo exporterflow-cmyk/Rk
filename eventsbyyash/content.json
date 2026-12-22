@@ -1,0 +1,96 @@
+{
+  "announcement": "",
+  "heading": "Luxury decor,",
+  "headingAccent": "beautifully designed",
+  "heroText": "We plan weddings, haldi, birthdays and corporate events across Hyderabad and nearby. You bring the occasion, we bring the stage, the flowers and the light.",
+  "phone": "+91 97001 23541",
+  "instagram": "events__by__yash",
+  "address": "No 4, 1-4-2/4/5/114, Nageshwara Colony Rd, beside SRL Colony Main Road, Sri Nageshwar Nagar Colony arch, Kothapet, Hyderabad 500102",
+  "hours": "Open every day, 9 AM to 9 PM",
+  "services": [
+    {
+      "name": "Wedding and mandap decor",
+      "desc": "Stage, mandap, drapes and fresh flowers designed around your colours and your hall."
+    },
+    {
+      "name": "Haldi and pre-wedding functions",
+      "desc": "Colour canopies, seating, walkways and photo corners for haldi and other pre-wedding days."
+    },
+    {
+      "name": "Birthday decor",
+      "desc": "Theme backdrops, name boards, balloon arches and cake table styling for every age."
+    },
+    {
+      "name": "Decorative lighting",
+      "desc": "Warm stage light, entrance light and hall lighting that makes the decor glow in photos."
+    },
+    {
+      "name": "Sound arrangements",
+      "desc": "Speakers and sound for ceremonies, speeches and the dance floor, set up and handled by us."
+    },
+    {
+      "name": "Catering and party rentals",
+      "desc": "Food counters and party rental items arranged through our trusted local partners."
+    }
+  ],
+  "gallery": [
+    {
+      "caption": "Wedding stage",
+      "url": ""
+    },
+    {
+      "caption": "Haldi walkway",
+      "url": ""
+    },
+    {
+      "caption": "50th birthday",
+      "url": ""
+    },
+    {
+      "caption": "Welcome backdrop",
+      "url": ""
+    },
+    {
+      "caption": "Reception night",
+      "url": ""
+    },
+    {
+      "caption": "Haldi, green and gold",
+      "url": ""
+    },
+    {
+      "caption": "Floral entrance",
+      "url": ""
+    },
+    {
+      "caption": "Draped stage",
+      "url": ""
+    },
+    {
+      "caption": "Birthday board",
+      "url": ""
+    },
+    {
+      "caption": "Birthday stage",
+      "url": ""
+    }
+  ],
+  "heroPhotos": [
+    {
+      "caption": "Wedding stage",
+      "url": ""
+    },
+    {
+      "caption": "Haldi celebration",
+      "url": ""
+    },
+    {
+      "caption": "Reception night",
+      "url": ""
+    },
+    {
+      "caption": "Welcome decor",
+      "url": ""
+    }
+  ]
+}

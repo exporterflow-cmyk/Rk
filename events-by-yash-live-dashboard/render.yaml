@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: events-by-yash-dashboard
+    runtime: node
+    plan: free
+    rootDir: events-by-yash-live-dashboard/backend
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GITHUB_TOKEN
+        sync: false

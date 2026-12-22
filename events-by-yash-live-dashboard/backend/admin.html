@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events by Yash — Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0d0d;color:#f5f1e6}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:Georgia,serif;font-weight:500;margin:6px 0 2px}.gold{color:#e8c96a}
+.sub{color:#bdb5a3;font-size:14px;margin:0 0 18px}
+.card{background:#171713;border:1px solid #2c2a22;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;font-weight:600;color:#cfc7b2;margin:14px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a372b;background:#100f0d;color:#fff;font:inherit;font-size:15px}
+textarea{min-height:70px;resize:vertical}
+button{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+.publish{background:#e8c96a;color:#14120c;width:100%;font-size:16px;padding:15px;margin-top:18px}
+.ghost{background:transparent;color:#e8c96a;border:1px solid #574d2e}
+.small{padding:8px 14px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .shrink{flex:0 0 auto}
+.status{font-size:14px;margin-top:12px;text-align:center;color:#bdb5a3;min-height:20px}
+.err{color:#ff9c8a}.ok{color:#9fe8b0}
+.svc,.gal{border:1px solid #2c2a22;border-radius:12px;padding:10px;margin:10px 0}
+.gal img{width:100%;height:140px;object-fit:cover;border-radius:9px;display:none;margin-bottom:8px}
+a{color:#e8c96a}.hide{display:none}
+</style></head><body><div class="wrap">
+<p class="gold" style="letter-spacing:.18em;font-size:11px;margin:0">EVENTS BY YASH</p>
+<h1>Website dashboard</h1>
+<p class="sub">Edit, press Publish, and the live website updates. <a href="https://events-by-yash.onrender.com/" target="_blank" rel="noopener">Open live website</a></p>
+
+<div class="card" id="loginCard">
+<label>Dashboard password</label>
+<input id="password" type="password" autocomplete="current-password">
+<button class="publish" id="loginBtn" type="button">Login</button>
+<div class="status" id="loginStatus"></div>
+</div>
+
+<div id="dash" class="hide">
+<div class="card">
+<label>Announcement bar (leave empty to hide)</label><input id="announcement">
+<label>Main heading</label><input id="heading">
+<label>Heading second line (gold italic)</label><input id="headingAccent">
+<label>Hero text</label><textarea id="heroText"></textarea>
+<label>Call / WhatsApp number</label><input id="phone">
+<label>Instagram handle (without @)</label><input id="instagram">
+<label>Address</label><textarea id="address"></textarea>
+<label>Opening hours</label><input id="hours">
+</div>
+<div class="card"><h3 style="margin:0">Services</h3><div id="services"></div>
+<button class="ghost small" id="addService" type="button">+ Add service</button></div>
+<div class="card"><h3 style="margin:0">Gallery photos</h3>
+<p class="sub">Upload replaces that gallery photo on the live site after Publish.</p><div id="gallery"></div></div>
+<div class="card"><h3 style="margin:0">Hero photos</h3><div id="heroPhotos"></div></div>
+<button class="publish" id="publishBtn" type="button">Publish to live website</button>
+<div class="status" id="status"></div>
+</div>
+</div>
+<script>
+"use strict";
+var token=sessionStorage.getItem("ebyToken")||"";
+var $=function(id){return document.getElementById(id)};
+var DEFAULTS={announcement:"",heading:"Luxury decor,",headingAccent:"beautifully designed",
+heroText:"We plan weddings, haldi, birthdays and corporate events across Hyderabad and nearby. You bring the occasion, we bring the stage, the flowers and the light.",
+phone:"+91 97001 23541",instagram:"events__by__yash",
+address:"No 4, 1-4-2/4/5/114, Nageshwara Colony Rd, beside SRL Colony Main Road, Sri Nageshwar Nagar Colony arch, Kothapet, Hyderabad 500102",
+hours:"Open every day, 9 AM to 9 PM",
+services:[["Wedding and mandap decor","Stage, mandap, drapes and fresh flowers designed around your colours and your hall."],
+["Haldi and pre-wedding functions","Colour canopies, seating, walkways and photo corners for haldi and other pre-wedding days."],
+["Birthday decor","Theme backdrops, name boards, balloon arches and cake table styling for every age."],
+["Decorative lighting","Warm stage light, entrance light and hall lighting that makes the decor glow in photos."],
+["Sound arrangements","Speakers and sound for ceremonies, speeches and the dance floor, set up and handled by us."],
+["Catering and party rentals","Food counters and party rental items arranged through our trusted local partners."]].map(function(s){return{name:s[0],desc:s[1]}}),
+gallery:["Wedding stage","Haldi walkway","50th birthday","Welcome backdrop","Reception night","Haldi, green and gold","Floral entrance","Draped stage","Birthday board","Birthday stage"].map(function(c){return{caption:c,url:""}}),
+heroPhotos:["Wedding stage","Haldi celebration","Reception night","Welcome decor"].map(function(c){return{caption:c,url:""}})};
+function api(path,opts){opts=opts||{};opts.headers=Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{},opts.headers||{});
+ return fetch(path,opts).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Error "+r.status));return j})})}
+function setStatus(el,msg,cls){el.textContent=msg;el.className="status "+(cls||"")}
+$("loginBtn").onclick=function(){
+ setStatus($("loginStatus"),"Logging in… (first open can take about a minute while the dashboard wakes up)");
+ api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})})
+ .then(function(j){token=j.token;sessionStorage.setItem("ebyToken",token);load()})
+ .catch(function(e){setStatus($("loginStatus"),e.message,"err")});
+};
+function svcRow(s){var d=document.createElement("div");d.className="svc";
+ d.innerHTML='<div class="row"><input class="sname" placeholder="Service name"><button class="ghost small shrink" type="button">Remove</button></div><label>Description</label><textarea class="sdesc"></textarea>';
+ d.querySelector(".sname").value=s.name||"";d.querySelector(".sdesc").value=s.desc||"";
+ d.querySelector("button").onclick=function(){d.remove()};return d}
+function galRow(g){var d=document.createElement("div");d.className="gal";d.dataset.url=g.url||"";
+ d.innerHTML='<img alt=""><label>Caption</label><input class="gcap"><label>Replace photo</label><input type="file" accept="image/*">';
+ var img=d.querySelector("img");if(g.url){img.src=g.url;img.style.display="block"}
+ d.querySelector(".gcap").value=g.caption||"";
+ d.querySelector('input[type=file]').onchange=function(ev){var f=ev.target.files[0];if(!f)return;
+  setStatus($("status"),"Resizing and uploading photo…");
+  resize(f).then(function(dataUrl){return api("/api/upload",{method:"POST",body:JSON.stringify({dataUrl:dataUrl})})})
+  .then(function(j){d.dataset.url=j.url;img.src=j.url;img.style.display="block";
+   setStatus($("status"),"Photo uploaded. Press Publish to put it on the live website.","ok")})
+  .catch(function(e){setStatus($("status"),e.message,"err")})};
+ return d}
+function resize(file){return new Promise(function(resolve,reject){
+ var img=new Image();img.onload=function(){var max=1400,sc=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",0.82))};
+ img.onerror=reject;img.src=URL.createObjectURL(file)})}
+function fill(c){["announcement","heading","headingAccent","heroText","phone","instagram","address","hours"]
+ .forEach(function(f){$(f).value=c[f]||""});
+ var sv=$("services");sv.innerHTML="";(c.services||[]).forEach(function(s){sv.appendChild(svcRow(s))});
+ var ga=$("gallery");ga.innerHTML="";(c.gallery||[]).forEach(function(g){ga.appendChild(galRow(g))});
+ var hp=$("heroPhotos");hp.innerHTML="";(c.heroPhotos||[]).forEach(function(g){hp.appendChild(galRow(g))});
+ $("loginCard").classList.add("hide");$("dash").classList.remove("hide")}
+function load(){api("/api/content").then(function(j){fill(j.content||DEFAULTS);
+ setStatus($("status"),j.content?"Loaded current live content.":"Loaded original content. Publish once to activate.")})
+ .catch(function(e){if(/Login/.test(e.message)){token="";sessionStorage.removeItem("ebyToken")}
+  setStatus($("loginStatus"),e.message,"err")})}
+$("addService").onclick=function(){$("services").appendChild(svcRow({name:"",desc:""}))};
+function collect(){var c={};["announcement","heading","headingAccent","heroText","phone","instagram","address","hours"]
+ .forEach(function(f){c[f]=$(f).value.trim()});
+ c.services=[].map.call(document.querySelectorAll("#services .svc"),function(d){
+  return{name:d.querySelector(".sname").value.trim(),desc:d.querySelector(".sdesc").value.trim()}}).filter(function(s){return s.name});
+ var gal=function(sel){return[].map.call(document.querySelectorAll(sel+" .gal"),function(d){
+  return{caption:d.querySelector(".gcap").value.trim(),url:d.dataset.url||""}})};
+ c.gallery=gal("#gallery");c.heroPhotos=gal("#heroPhotos");return c}
+$("publishBtn").onclick=function(){setStatus($("status"),"Publishing…");
+ api("/api/publish",{method:"POST",body:JSON.stringify({content:collect()})})
+ .then(function(){setStatus($("status"),"Published. The live website now shows these changes — refresh it to see.","ok")})
+ .catch(function(e){setStatus($("status"),e.message,"err")})};
+if(token)load();
+</script></body></html>
