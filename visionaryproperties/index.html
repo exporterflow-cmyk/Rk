@@ -33,7 +33,7 @@ body{font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.6;color:va
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box;width:100%}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:stretch;height:76px;background:rgba(251,250,247,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,210,199,.7)}
 .brand{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:6px 14px;min-width:0}
@@ -46,7 +46,16 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:s
 .head-icons{display:flex;align-items:center;gap:16px;padding:0 18px}
 .head-icons button,.head-icons a{display:flex;align-items:center}
 .head-icons svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.5}
-.lang{font-family:'Cormorant Garamond',serif;font-size:18px}
+.lang-wrap{position:relative;display:flex;align-items:center}
+.lang{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink);padding:6px 2px;white-space:nowrap}
+.lang .glyph{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1}
+.lang .caret{font-size:9px;color:var(--mut)}
+.lang-menu{position:absolute;top:calc(100% + 14px);right:-8px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(34,32,28,.14);min-width:132px;padding:6px 0;display:none;z-index:70}
+.lang-menu.open{display:block}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:10px 16px;font-size:13px;letter-spacing:.04em}
+.lang-menu button:hover{background:var(--ground)}
+.lang-menu button.on{color:var(--gold-d);font-weight:700}
+.lang-menu button.on::after{content:'✓';font-size:12px}
 .burger{flex-direction:column;gap:6px}
 .burger span{display:block;width:26px;height:2px;background:var(--ink)}
 nav.desktop{display:none}
@@ -70,7 +79,7 @@ nav.desktop{display:none}
 .dot{width:26px;height:2px;background:var(--line);transition:.3s;padding:0}
 .dot.on{background:var(--gold)}
 /* finder */
-.finder{padding:34px 0 84px}
+.finder{padding-top:34px;padding-bottom:84px}
 h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;line-height:1.22;letter-spacing:.01em;max-width:640px}
 h1 .g{color:var(--gold-d)}
 .lede{margin-top:18px;color:var(--mut);max-width:560px;font-size:15px}
@@ -229,14 +238,32 @@ footer p{color:var(--mut);margin-top:12px;max-width:560px}
  #lightbox{padding:64px 72px 20px}
  #lbPrev{left:16px}#lbNext{right:16px}
 }
-@media(max-width:480px){
- .brand{padding:6px 10px}.brand .name{font-size:17px}.brand .sub{font-size:6.5px;letter-spacing:.24em}
- .outline-btn{padding:9px 10px;font-size:10px;letter-spacing:.1em}
- .head-icons{gap:11px;padding:0 12px}.head-icons svg{width:19px;height:19px}.lang{display:none}
+@media(max-width:759px){
+ /* enquire tab (~27px wide) safe zone: controls end 44px before right edge */
+ .frow{padding-right:44px}
+ .frow .chev{right:44px}
+ .chips{padding-right:40px}
+ .sliderbox,.found{margin-right:40px}
+ .range-lab{padding-right:40px}
+ .send-budget{margin-right:40px}
+}
+@media(max-width:600px){
+ .brand{padding:6px 10px}.brand .name{font-size:18px}
+ .outline-btn{padding:9px 9px;font-size:10px;letter-spacing:.09em}
+ .head-mid{padding:0 4px}
+ .head-icons{gap:10px;padding:0 12px}.head-icons svg{width:19px;height:19px}
  .burger span{width:22px}
+}
+@media(max-width:480px){
+ .brand{padding:6px 8px}.brand .name{font-size:15.5px}.brand .sub{font-size:6px;letter-spacing:.2em}
+ .outline-btn{padding:8px 7px;font-size:9px;letter-spacing:.07em}
+ .head-icons{gap:8px;padding:0 10px}.head-icons svg{width:18px;height:18px}
+ .lang{font-size:11px;padding:6px 0}.lang .glyph{font-size:17px}
+ .burger span{width:20px}
  h1{font-size:36px}
+ .frow{gap:12px}
  .frow label,.frow select{font-size:19px}
- .enquire{top:38%;padding:14px 7px;font-size:12px}
+ .enquire{top:38%;padding:14px 6px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head>
@@ -247,7 +274,7 @@ footer p{color:var(--mut);margin-top:12px;max-width:560px}
  <nav class="desktop"><a href="#finder">Find by budget</a><a href="#listings">Listings</a><a href="#watch">Watch tours</a><a href="#contact">Contact</a></nav>
  <div class="head-icons">
   <a href="#finder" aria-label="Search by budget"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></a>
-  <span class="lang" aria-hidden="true">A</span>
+  <span class="lang-wrap"><button class="lang" id="langBtn" aria-label="Language" aria-haspopup="true" aria-expanded="false"><span class="glyph">文A</span><span id="langCode">EN</span><span class="caret">▾</span></button><span class="lang-menu" id="langMenu" role="menu"><button data-lang="EN" class="on" role="menuitem">English</button><button data-lang="TE" role="menuitem">తెలుగు</button></span></span>
   <button class="burger" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
  </div>
 </header>
@@ -503,5 +530,10 @@ function closeLb(){$("lightbox").classList.remove("open");document.body.style.ov
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLb();closeModal();$("menu").classList.remove("open")}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* language toggle */
+const langBtn=$("langBtn"),langMenu=$("langMenu");
+langBtn.onclick=e=>{e.stopPropagation();const o=langMenu.classList.toggle("open");langBtn.setAttribute("aria-expanded",o)};
+langMenu.querySelectorAll("button").forEach(b=>b.onclick=()=>{langMenu.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("langCode").textContent=b.dataset.lang;langMenu.classList.remove("open");langBtn.setAttribute("aria-expanded","false")});
+document.addEventListener("click",e=>{if(!langMenu.contains(e.target)){langMenu.classList.remove("open");langBtn.setAttribute("aria-expanded","false")}});
 setRange(75,165);syncChips();render();
 </script></body></html>
