@@ -585,6 +585,42 @@ header,header.scrolled{forced-color-adjust:none;background-color:rgba(251,250,24
 .head-icons,.head-icons a,.lang-btn,.outline-btn{color:#1c1c1c!important}
 .burger span{background:#1c1c1c!important;background-color:#1c1c1c!important}
 .outline-btn{border-color:#1c1c1c!important}
+
+/* ===== v8: final header overflow fix =====
+   Audit device font scaling pushed final S of PLOTS a few px past the
+   white block. Widen brand +12px at every breakpoint, shrink subline
+   font/letterspacing, drop trailing letterspacing after final S, and
+   pay for the width by trimming header/icon gaps + button padding
+   equally so spacing stays cohesive. Subline keeps >=10px pad inside
+   white even at 115% font scaling. */
+header,header.scrolled{gap:13px;padding-right:13px}
+.brand,header.scrolled .brand{flex-basis:116px;width:116px;padding:0 10px}
+.brand .sub{font-size:5.7px;letter-spacing:.06em}
+.brand .sub .dot{width:auto;height:auto;background:transparent}
+.brand .sub>*{flex:0 0 auto}
+.brand .sub>*:last-child{letter-spacing:0}
+.outline-btn{padding:0 11px}
+.head-icons{gap:13px}
+@media(max-width:480px){
+  header,header.scrolled{gap:11px;padding-right:11px}
+  .brand,header.scrolled .brand{flex-basis:112px;width:112px;padding:0 10px}
+  .brand .sub{font-size:5.5px;letter-spacing:.05em}
+  .outline-btn{padding:0 9px}
+  .head-icons{gap:11px}
+}
+@media(max-width:370px){
+  header,header.scrolled{gap:8px;padding-right:8px}
+  .brand,header.scrolled .brand{flex-basis:106px;width:106px;padding:0 10px}
+  .brand .sub{font-size:5.3px;letter-spacing:.04em}
+  .outline-btn{padding:0 7px}
+  .head-icons{gap:8px}
+}
+@media(min-width:500px){
+  header,header.scrolled{gap:17px;padding-right:17px}
+  .brand,header.scrolled .brand{flex-basis:124px;width:124px;padding:0 12px}
+  .brand .sub{font-size:6px;letter-spacing:.08em}
+  .head-icons{gap:15px}
+}
 </style></head>
 <body>
 <header>
