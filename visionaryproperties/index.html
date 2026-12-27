@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://visionary-properties.onrender.com/og.jpg">
 <meta name="keywords" content="Visionary Properties, flats Kothapet, flats LB Nagar, 3BHK Hyderabad, villas, plots, Dilsukhnagar real estate">
-<meta name="robots" content="index, follow"><meta name="theme-color" content="#fbfaf7">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="only light">
 <meta property="og:locale" content="en_IN">
 <meta property="og:image:secure_url" content="https://visionary-properties.onrender.com/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -570,6 +570,21 @@ header,header.scrolled{height:66px;gap:16px;padding:0 16px 0 0;align-items:stret
   .brand .sub{font-size:6.5px;letter-spacing:.12em}
   .head-icons{gap:18px}
 }
+
+/* ===== v7: live audit fix — forced/auto dark inversion + subline overflow =====
+   Live HTML byte-identical to local (etag=md5); light Chrome renders white
+   at 360/390/540. Audit device auto-dark inverted white block to black
+   because no color-scheme was declared. Declare light-only + pin colours. */
+:root{color-scheme:only light}
+html{color-scheme:only light;background:#fbfaf7!important}
+header,header.scrolled{forced-color-adjust:none;background-color:rgba(251,250,247,.25)!important;color:#222!important}
+.brand,header.scrolled .brand{background:#fff!important;background-color:#fff!important;color:#222!important;forced-color-adjust:none;overflow:hidden}
+.brand .name{color:#222!important;max-width:100%;overflow:hidden}
+.brand .name .l2{color:#8a6d33!important}
+.brand .sub{color:#6d675c!important;min-width:0;max-width:100%}
+.head-icons,.head-icons a,.lang-btn,.outline-btn{color:#1c1c1c!important}
+.burger span{background:#1c1c1c!important;background-color:#1c1c1c!important}
+.outline-btn{border-color:#1c1c1c!important}
 </style></head>
 <body>
 <header>
