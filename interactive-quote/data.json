@@ -143,6 +143,78 @@
   },
   "activity": [
     {
+      "type": "package_selected",
+      "detail": "Switched to Minimum package (3200)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:09.461Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Middle package (0)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:08.384Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Signature package (15000)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:03.589Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Middle package (0)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:02.639Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Minimum package (3200)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:02.098Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Middle package (0)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:00.277Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Signature package (15000)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:59.989Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Signature package (15000)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:59.268Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Switched to Signature package (15000)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:58.160Z"
+    },
+    {
+      "type": "package_selected",
+      "detail": "Selected Signature package (15000)",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:57.534Z"
+    },
+    {
+      "type": "packages_viewed",
+      "detail": "Viewed the packages / pricing",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:56.106Z"
+    },
+    {
+      "type": "opened",
+      "detail": "Opened the quote page",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:28:51.233Z"
+    },
+    {
       "type": "opened",
       "detail": "Opened the quote page",
       "clientName": "Visionary Properties",
