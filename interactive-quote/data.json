@@ -8,7 +8,7 @@
       "ogImage": ""
     },
     "clientName": "Visionary Properties",
-    "websiteUrl": "https://visionary-properties.onrender.com",
+    "websiteUrl": "https://visionary-properties.onrender.com/",
     "previewHeightVh": 62,
     "texts": {
       "eyebrow": "YOUR WEBSITE QUOTE",
@@ -141,5 +141,12 @@
     },
     "paymentLink": ""
   },
-  "activity": []
+  "activity": [
+    {
+      "type": "opened",
+      "detail": "Opened the quote page",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:27:58.818Z"
+    }
+  ]
 }
