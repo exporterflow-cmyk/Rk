@@ -143,6 +143,12 @@
   },
   "activity": [
     {
+      "type": "pay_clicked",
+      "detail": "Pay clicked — advance 1600 on Minimum package, total 3200",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:29:17.354Z"
+    },
+    {
       "type": "package_selected",
       "detail": "Switched to Minimum package (3200)",
       "clientName": "Visionary Properties",
