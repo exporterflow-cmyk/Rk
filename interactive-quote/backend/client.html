@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{OG_DESCRIPTION}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{OG_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<style>
+:root{--beige:#f4eee1;--beige2:#efe6d2;--card:#fff;--ink:#1d2a20;--muted:#6f6a5c;
+--line:#e5dcc6;--green:#166b45;--green2:#0f5233;--greenbg:#e2f0e6;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--beige);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+padding:18px 14px 118px}
+.wrap{max-width:760px;margin:0 auto}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.5px;color:var(--green);margin:4px 0 10px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.14;margin:0 0 10px;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:16px;line-height:1.55;margin:0 0 18px}
+h2{font-size:24px;margin:34px 0 6px;letter-spacing:-.3px}
+.hsub{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.5}
+.frame{background:var(--card);border:1.5px solid #d9cdae;border-radius:20px;overflow:hidden;
+box-shadow:0 16px 36px rgba(29,42,32,.12)}
+.chrome{display:flex;align-items:center;gap:10px;background:var(--beige2);padding:10px 12px;border-bottom:1px solid var(--line)}
+.chrome .dots{display:flex;gap:6px}.chrome .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.url{flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome a{color:var(--green);font-weight:700;font-size:18px;text-decoration:none;padding:2px 6px}
+.frame iframe{width:100%;border:0;display:block;background:#fff}
+.blocked{display:none;padding:44px 20px;text-align:center;color:var(--muted)}
+.blocked a{display:inline-block;margin-top:12px;background:var(--green);color:#fff;text-decoration:none;
+font-weight:700;border-radius:11px;padding:12px 20px}
+.openfull{display:inline-block;margin-top:10px;color:var(--green);font-weight:700;font-size:14.5px}
+.packs{display:grid;gap:12px}
+@media(min-width:640px){.packs{grid-template-columns:repeat(3,1fr)}}
+.pack{position:relative;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);
+border-radius:var(--radius);padding:18px 16px;cursor:pointer;font:inherit;color:inherit}
+.pack.on{border-color:var(--green);background:#f4faf5;box-shadow:0 10px 24px rgba(22,107,69,.14)}
+.pack .badge{position:absolute;top:-11px;right:14px;background:var(--green);color:#fff;font-size:11px;
+font-weight:800;letter-spacing:.4px;padding:4px 10px;border-radius:999px}
+.pack h3{margin:0;font-size:18px}
+.pack .tag{color:var(--muted);font-size:13.5px;margin:4px 0 0;line-height:1.45}
+.pack .price{font-size:30px;font-weight:800;margin:12px 0 10px;letter-spacing:-.5px}
+.pack ul{margin:0;padding:0;list-style:none}
+.pack li{font-size:13.5px;color:#3c4a3f;line-height:1.5;padding:3px 0 3px 20px;position:relative}
+.pack li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.addons{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.addon{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;
+border-bottom:1px solid #efe8d6;padding:10px 14px;cursor:pointer;font:inherit;color:inherit}
+.addon:last-child{border-bottom:0}
+.addon .box{width:20px;height:20px;flex:none;border:2px solid #cfc6ae;border-radius:6px;
+display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.addon.on .box{background:var(--green);border-color:var(--green)}
+.addon.locked{cursor:default}
+.addon .nm{font-size:15px;font-weight:600;line-height:1.3}
+.addon .sb{font-size:12.5px;color:var(--muted);line-height:1.4}
+.addon .sb .inc{color:var(--green);font-weight:700}
+.addon .amt{margin-left:auto;text-align:right;white-space:nowrap;font-size:14.5px}
+.addon .amt s{color:var(--muted);margin-right:6px}
+.addon .free{color:var(--green);font-weight:800}
+.paycard{background:var(--beige2);border-radius:var(--radius);padding:18px 16px}
+.payrow{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:15.5px}
+.payrow .r{font-weight:700;white-space:nowrap}
+.payrow s{color:var(--muted);font-weight:400;margin-right:6px}
+.payrow .free{color:var(--green);font-weight:800}
+.divider{border-top:1px solid #ddd2b8;margin:12px 0}
+.totalrow{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.totalrow .lab{font-size:13px;font-weight:800;letter-spacing:1.5px}
+.totalrow .tot{font-size:36px;font-weight:800;color:var(--green2);letter-spacing:-.5px}
+.validity{color:var(--muted);font-size:14px;margin:12px 0 0}
+.prompt{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0}
+.paybtn{width:100%;background:var(--green);color:#fff;border:0;border-radius:999px;padding:17px;
+font-size:17px;font-weight:800;cursor:pointer;margin-top:16px;font:inherit}
+.paybtn:disabled{background:#b9c4ba;cursor:default}
+.acceptbtn{width:100%;background:#fff;color:var(--green2);border:2px solid var(--green);
+border-radius:999px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;font:inherit}
+.acceptbtn:disabled{border-color:#b9c4ba;color:#8a958b;cursor:default}
+.terms{color:var(--muted);font-size:13.5px;line-height:1.6;margin:16px 2px 0}
+.waline{color:var(--muted);font-size:14.5px;line-height:1.55;text-align:center;margin:18px 8px 0}
+.paper{display:none;background:var(--card);border:1.5px solid var(--green);border-radius:var(--radius);
+padding:18px 16px;margin-top:18px}
+.paper.show{display:block}
+.paper h3{margin:0 0 10px;font-size:19px}
+.paper .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px}
+.paper .row .r{font-weight:700;white-space:nowrap}
+.paper .acts{display:flex;gap:10px;margin-top:14px}
+.paper .acts button{flex:1;border-radius:11px;padding:12px;font-weight:700;cursor:pointer;font:inherit;
+border:1.5px solid var(--green);background:#fff;color:var(--green2)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);
+border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.sticky .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sticky .lab{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--muted)}
+.sticky .tot{font-size:24px;font-weight:800;color:var(--green2);line-height:1.1}
+.sticky .promptlab{font-size:16px;font-weight:800;color:var(--ink)}
+.sticky button{border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;font:inherit;white-space:nowrap}
+.sticky .saccept{background:#fff;border:2px solid var(--green);color:var(--green2);margin-left:auto}
+.sticky .spay{background:var(--green);border:2px solid var(--green);color:#fff}
+.sheet{display:none;position:fixed;inset:0;background:rgba(29,42,32,.45);z-index:10;
+place-items:end center;padding:14px}
+.sheet.show{display:grid}
+.sheet .box{background:#fff;border-radius:20px;padding:22px;max-width:440px;width:100%}
+.sheet h3{margin:0 0 8px;font-size:20px}
+.sheet .amt{font-size:34px;font-weight:800;color:var(--green2);margin:6px 0}
+.sheet p{color:var(--muted);line-height:1.55;font-size:14.5px}
+.sheet button{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;
+padding:14px;font-weight:800;font-size:15.5px;cursor:pointer;font:inherit;margin-top:8px}
+@media print{.sticky,.sheet,.paybtn,.acceptbtn,.paper .acts{display:none!important}body{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow" id="eyebrow"></p>
+  <h1 id="greeting"></h1>
+  <p class="sub" id="greetingSub"></p>
+
+  <div class="frame">
+    <div class="chrome">
+      <div class="dots"><i style="background:#e08a7e"></i><i style="background:#e8c87e"></i><i style="background:#8fc79a"></i></div>
+      <div class="url" id="urlPill"></div>
+      <a id="openTop" target="_blank" rel="noopener" aria-label="Open website">↗</a>
+    </div>
+    <iframe id="siteFrame" title="Your website"></iframe>
+    <div class="blocked" id="blockedBox">
+      <div id="blockedText"></div>
+      <a id="blockedLink" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+  <a class="openfull" id="openFull" target="_blank" rel="noopener"></a>
+
+  <h2 id="packagesHeading"></h2>
+  <p class="hsub" id="packagesSub"></p>
+  <div class="packs" id="packs"></div>
+
+  <h2 id="addonsHeading"></h2>
+  <p class="hsub" id="addonsSub"></p>
+  <div class="addons" id="addons"></div>
+
+  <h2 id="paymentHeading"></h2>
+  <div class="paycard" id="payCard"></div>
+  <button class="paybtn" id="payBtn"></button>
+  <button class="acceptbtn" id="acceptBtn"></button>
+  <p class="terms" id="terms"></p>
+  <div class="paper" id="paper"></div>
+  <p class="waline" id="waLine"></p>
+</div>
+
+<div class="sticky"><div class="in" id="stickyIn"></div></div>
+
+<div class="sheet" id="sheet"><div class="box">
+  <h3 id="sheetTitle"></h3>
+  <div class="amt" id="sheetAmt"></div>
+  <p id="sheetNote"></p>
+  <button id="sheetClose">OK</button>
+</div></div>
+
+<script>
+const S = {{SETTINGS_JSON}};
+const T = S.texts;
+let selected = null;              // no package selected until the client taps one
+const ticked = new Set(S.addons.filter(a => a.defaultOn).map(a => a.id));
+let accepted = false;
+
+const $ = (id) => document.getElementById(id);
+const num = (n) => String(Math.round(n));   // plain numbers: no symbol, no commas
+const esc = (v) => String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fill = (tpl, vars) => String(tpl || "").replace(/\{(\w+)\}/g, (_, k) => vars[k] == null ? "" : vars[k]);
+
+function track(type, detail) {
+  try {
+    fetch("/api/activity", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, detail: detail || "", slug: S.slug }), keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+
+/* header + website box */
+$("eyebrow").textContent = T.eyebrow;
+$("greeting").textContent = T.greeting;
+$("greetingSub").textContent = T.greetingSub;
+$("packagesHeading").textContent = T.packagesHeading;
+$("packagesSub").textContent = T.packagesSub;
+$("addonsHeading").textContent = T.addonsHeading;
+$("addonsSub").textContent = T.addonsSub;
+$("paymentHeading").textContent = T.paymentHeading;
+$("terms").textContent = T.terms;
+$("waLine").textContent = T.whatsappLine;
+$("acceptBtn").textContent = T.acceptButton;
+
+const frame = $("siteFrame");
+frame.style.height = S.previewHeightVh + "dvh";
+frame.src = S.websiteUrl;
+$("urlPill").textContent = S.websiteUrl.replace(/^https?:\/\//, "");
+$("openTop").href = S.websiteUrl;
+$("openFull").href = S.websiteUrl;
+$("openFull").textContent = T.openFullWebsite + " ↗";
+$("blockedText").textContent = T.embedBlocked;
+$("blockedLink").href = S.websiteUrl;
+$("blockedLink").textContent = T.openFullWebsite;
+/* If the site refuses framing, the frame stays blank — surface the fallback.
+   Cross-origin frames that DID load still fire load; blocked ones may too,
+   so this is best-effort: only swap when load never fires. */
+let frameLoaded = false;
+frame.addEventListener("load", () => { frameLoaded = true; });
+setTimeout(() => {
+  if (!frameLoaded) { frame.style.display = "none"; $("blockedBox").style.display = "block"; }
+}, 12000);
+
+/* packages */
+function pkgById(id) { return S.packages.find(p => p.id === id); }
+function renderPacks() {
+  $("packs").innerHTML = S.packages.map(p => `
+    <button class="pack ${selected === p.id ? "on" : ""}" data-pkg="${p.id}">
+      ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
+      <h3>${esc(p.name)}</h3>
+      ${p.tagline ? `<p class="tag">${esc(p.tagline)}</p>` : ""}
+      <div class="price">${num(p.price)}</div>
+      <ul>${p.inclusions.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </button>`).join("");
+  document.querySelectorAll("[data-pkg]").forEach(b => b.addEventListener("click", () => {
+    const first = !selected;
+    selected = b.dataset.pkg;
+    track("package_selected", (first ? "Selected " : "Switched to ") + pkgById(selected).name + " package (" + num(pkgById(selected).price) + ")");
+    renderAll();
+  }));
+}
+
+/* add-ons: compact rows, FREE when included in the selected package */
+function addonState(a) {
+  if (selected && a.includedIn.includes(selected)) return "free";
+  return ticked.has(a.id) ? "on" : "off";
+}
+function renderAddons() {
+  $("addons").innerHTML = S.addons.map(a => {
+    const st = addonState(a);
+    const higher = S.packages.find(p => p.id !== selected && a.includedIn.includes(p.id) &&
+      (!selected || p.price > pkgById(selected).price));
+    let sub = esc(a.subtext || "");
+    if (st === "free") sub = `<span class="inc">${esc(fill(T.includedWith, { package: pkgById(selected).name }))}</span>` +
+      (a.subtext ? " · " + esc(a.subtext) : "");
+    else if (higher) sub = (a.subtext ? esc(a.subtext) + " · " : "") +
+      `<span class="inc">${esc(fill(T.freeWith, { package: higher.name }))}</span>`;
+    const amt = st === "free"
+      ? `<s>${num(a.price)}${a.period}</s><span class="free">${T.freeLabel}</span>`
+      : `+${num(a.price)}${a.period}`;
+    return `<button class="addon ${st !== "off" ? "on" : ""} ${st === "free" ? "locked" : ""}" data-addon="${a.id}">
+      <span class="box">${st !== "off" ? "✓" : ""}</span>
+      <span><span class="nm">${esc(a.name)}</span><br><span class="sb">${sub}</span></span>
+      <span class="amt">${amt}</span>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("[data-addon]").forEach(b => b.addEventListener("click", () => {
+    const a = S.addons.find(x => x.id === b.dataset.addon);
+    if (addonState(a) === "free") return;
+    if (ticked.has(a.id)) { ticked.delete(a.id); track("addon_toggled", "Removed add-on " + a.name); }
+    else { ticked.add(a.id); track("addon_toggled", "Added add-on " + a.name + " (+" + num(a.price) + a.period + ")"); }
+    renderAll();
+  }));
+}
+
+/* totals + payment */
+function totals() {
+  if (!selected) return null;
+  const pkg = pkgById(selected);
+  let total = pkg.price;
+  const lines = [{ name: pkg.name + " package", right: num(pkg.price) }];
+  for (const a of S.addons) {
+    const st = addonState(a);
+    if (st === "free") lines.push({ name: a.name, right: `<s>${num(a.price)}${a.period}</s><span class="free">${T.freeLabel}</span>` });
+    else if (st === "on") { total += a.price; lines.push({ name: a.name, right: num(a.price) + a.period }); }
+  }
+  const advance = S.advance.mode === "fixed"
+    ? Math.min(S.advance.value, total)
+    : Math.round(total * S.advance.value / 100);
+  return { pkg, total, advance, balance: total - advance, lines };
+}
+function renderPayment() {
+  const t = totals();
+  const payBtn = $("payBtn"), acceptBtn = $("acceptBtn");
+  if (!t) {
+    $("payCard").innerHTML = `<p class="prompt"><b>${T.selectPrompt}</b><br>${T.selectPromptSub}</p>`;
+    payBtn.textContent = T.selectPrompt;
+    payBtn.disabled = false;
+    acceptBtn.disabled = true;
+    $("stickyIn").innerHTML = `<span class="promptlab">${T.selectPrompt}</span>
+      <button class="spay" id="stickySelect" style="margin-left:auto">${T.selectPrompt}</button>`;
+    $("stickySelect").addEventListener("click", scrollToPackages);
+    return;
+  }
+  $("payCard").innerHTML =
+    t.lines.map(l => `<div class="payrow"><span>${esc(l.name)}</span><span class="r">${l.right}</span></div>`).join("") +
+    `<div class="divider"></div>
+     <div class="totalrow"><span class="lab">${T.totalLabel}</span><span class="tot">${num(t.total)}</span></div>
+     <div class="payrow"><span>${T.advanceLabel}${S.advance.mode === "percent" ? " (" + S.advance.value + "%)" : ""}</span><span class="r">${num(t.advance)}</span></div>
+     <div class="payrow"><span>${T.balanceLabel}</span><span class="r">${num(t.balance)}</span></div>
+     <p class="validity">${T.validity}</p>`;
+  payBtn.textContent = fill(T.payButton, { advance: num(t.advance), total: num(t.total) });
+  payBtn.disabled = false;
+  acceptBtn.disabled = accepted;
+  acceptBtn.textContent = accepted ? T.acceptedButton : T.acceptButton;
+  $("stickyIn").innerHTML = `<span><span class="lab">${T.totalLabel} · ${t.pkg.name.toUpperCase()}</span><br>
+      <span class="tot">${num(t.total)}</span></span>
+    <button class="saccept" id="stickyAccept" ${accepted ? "disabled" : ""}>${accepted ? T.acceptedButton : T.acceptButton}</button>
+    <button class="spay" id="stickyPay">${fill(T.payButton, { advance: num(t.advance), total: num(t.total) })}</button>`;
+  $("stickyPay").addEventListener("click", onPay);
+  const sa = $("stickyAccept");
+  if (sa) sa.addEventListener("click", onAccept);
+}
+function scrollToPackages() {
+  $("packagesHeading").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderAll() { renderPacks(); renderAddons(); renderPayment(); }
+
+function onPay() {
+  const t = totals();
+  if (!t) { scrollToPackages(); return; }
+  track("pay_clicked", "Pay clicked — advance " + num(t.advance) + " on " + t.pkg.name + " package, total " + num(t.total));
+  if (S.paymentLink) { window.open(S.paymentLink, "_blank", "noopener"); return; }
+  $("sheetTitle").textContent = T.paySheetTitle;
+  $("sheetAmt").textContent = num(t.advance);
+  $("sheetNote").textContent = T.paySheetNote;
+  $("sheet").classList.add("show");
+}
+function onAccept() {
+  const t = totals();
+  if (!t) { scrollToPackages(); return; }
+  if (accepted) return;
+  accepted = true;
+  track("accepted", "Accepted " + t.pkg.name + " package, total " + num(t.total) + ", advance " + num(t.advance));
+  renderPayment();
+  const when = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  $("paper").innerHTML = `<h3>${T.paperworkHeading}</h3>
+    <div class="row"><span>Prepared for</span><span class="r">${S.clientName}</span></div>
+    <div class="row"><span>Date</span><span class="r">${when}</span></div>` +
+    t.lines.map(l => `<div class="row"><span>${esc(l.name)}</span><span class="r">${l.right}</span></div>`).join("") +
+    `<div class="divider"></div>
+     <div class="row"><span>${T.totalLabel}</span><span class="r">${num(t.total)}</span></div>
+     <div class="row"><span>${T.advanceLabel}</span><span class="r">${num(t.advance)}</span></div>
+     <div class="row"><span>${T.balanceLabel}</span><span class="r">${num(t.balance)}</span></div>
+     <p class="terms">${T.terms}</p>
+     <div class="acts"><button id="dlPaper">Download summary</button><button id="printPaper">Print</button></div>`;
+  $("paper").classList.add("show");
+  $("paper").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("dlPaper").addEventListener("click", () => {
+    track("paperwork_downloaded", "Downloaded quote summary");
+    const text = [T.paperworkHeading, "Prepared for: " + S.clientName, "Date: " + when, "",
+      ...t.lines.map(l => l.name + ": " + l.right.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()),
+      "", T.totalLabel + ": " + num(t.total), T.advanceLabel + ": " + num(t.advance),
+      T.balanceLabel + ": " + num(t.balance), "", T.terms].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    a.download = "quote-summary.txt"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("printPaper").addEventListener("click", () => window.print());
+}
+$("payBtn").addEventListener("click", onPay);
+$("acceptBtn").addEventListener("click", () => { track("accept_clicked", "Accept button clicked"); onAccept(); });
+$("sheetClose").addEventListener("click", () => $("sheet").classList.remove("show"));
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").classList.remove("show"); });
+
+renderAll();
+track("opened", "Opened the quote page");
+let packagesSeen = false;
+new IntersectionObserver((entries) => {
+  if (!packagesSeen && entries.some(e => e.isIntersecting)) {
+    packagesSeen = true;
+    track("packages_viewed", "Viewed the packages / pricing");
+  }
+}, { threshold: 0.3 }).observe($("packs"));
+</script>
+</body>
+</html>

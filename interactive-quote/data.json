@@ -1,0 +1,145 @@
+{
+  "settings": {
+    "link": {
+      "slug": "visionary",
+      "title": "Visionary Properties — your website quote",
+      "ogTitle": "Hi Visionary Properties, here's your website",
+      "ogDescription": "Scroll through your website, pick your package and see your quote.",
+      "ogImage": ""
+    },
+    "clientName": "Visionary Properties",
+    "websiteUrl": "https://visionary-properties.onrender.com",
+    "previewHeightVh": 62,
+    "texts": {
+      "eyebrow": "YOUR WEBSITE QUOTE",
+      "greeting": "Hi Visionary Properties, here's your website",
+      "greetingSub": "Here is your website scroll through it pick your package which suits",
+      "openFullWebsite": "Open full website",
+      "embedBlocked": "This website blocks preview here.",
+      "packagesHeading": "Select Package",
+      "packagesSub": "Pick the package that suits you. The price updates as you choose.",
+      "addonsHeading": "Add-ons",
+      "addonsSub": "Extra options. Some are already free with your package.",
+      "paymentHeading": "Payment",
+      "selectPrompt": "Select a package",
+      "selectPromptSub": "Choose a package above to see your total.",
+      "totalLabel": "TOTAL QUOTE",
+      "advanceLabel": "Advance to get started",
+      "balanceLabel": "Balance on go-live",
+      "validity": "This quote is valid for 7 days.",
+      "payButton": "Pay {advance} advance",
+      "acceptButton": "Accept quote",
+      "acceptedButton": "Quote accepted",
+      "freeLabel": "FREE",
+      "includedWith": "Included with {package}",
+      "freeWith": "Free with {package}",
+      "whatsappLine": "Questions about anything here? Reply on WhatsApp and we'll walk you through it.",
+      "terms": "By accepting, you accept this quote. The advance confirms your booking and work begins right away. The balance is due when your website goes live. Your domain and email are registered in your name.",
+      "paySheetTitle": "Amount due",
+      "paySheetNote": "Payment details will be confirmed with you directly. No payment has been taken on this page.",
+      "paperworkHeading": "Your quote summary"
+    },
+    "packages": [
+      {
+        "id": "minimum",
+        "name": "Minimum",
+        "price": 3200,
+        "tagline": "Everything you need to go live",
+        "badge": "",
+        "inclusions": [
+          "Custom website design and development",
+          ".in domain included",
+          "Professional email included",
+          "WhatsApp enquiry setup included",
+          "Monthly updates included"
+        ]
+      },
+      {
+        "id": "middle",
+        "name": "Middle",
+        "price": 0,
+        "tagline": "More pages, more polish",
+        "badge": "Most chosen",
+        "inclusions": [
+          "Everything in Minimum",
+          "Self-update dashboard for routine changes",
+          "Extra landing page",
+          "Priority support"
+        ]
+      },
+      {
+        "id": "signature",
+        "name": "Signature",
+        "price": 15000,
+        "tagline": "The complete package",
+        "badge": "",
+        "inclusions": [
+          "Everything in Middle",
+          "Premium design and animations",
+          "Weekly updates uploaded",
+          "Monthly blogs"
+        ]
+      }
+    ],
+    "addons": [
+      {
+        "id": "domain",
+        "name": ".in domain",
+        "subtext": "Your own website address",
+        "price": 899,
+        "period": "/year",
+        "includedIn": [
+          "minimum",
+          "middle",
+          "signature"
+        ],
+        "defaultOn": false
+      },
+      {
+        "id": "email",
+        "name": "Professional email",
+        "subtext": "For receiving enquiries",
+        "price": 1299,
+        "period": "/year",
+        "includedIn": [
+          "minimum",
+          "middle",
+          "signature"
+        ],
+        "defaultOn": false
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp enquiry setup",
+        "subtext": "Enquiries straight to your WhatsApp",
+        "price": 999,
+        "period": "",
+        "includedIn": [
+          "minimum",
+          "middle",
+          "signature"
+        ],
+        "defaultOn": false
+      },
+      {
+        "id": "updates",
+        "name": "Monthly updates",
+        "subtext": "Small changes done for you",
+        "price": 999,
+        "period": "/month",
+        "includedIn": [
+          "minimum",
+          "middle",
+          "signature"
+        ],
+        "defaultOn": false
+      }
+    ],
+    "advance": {
+      "mode": "percent",
+      "value": 50
+    },
+    "paymentLink": ""
+  },
+  "activity": []
+}
