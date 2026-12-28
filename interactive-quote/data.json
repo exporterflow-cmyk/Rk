@@ -143,6 +143,18 @@
   },
   "activity": [
     {
+      "type": "packages_viewed",
+      "detail": "Viewed the packages / pricing",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:30:47.886Z"
+    },
+    {
+      "type": "opened",
+      "detail": "Opened the quote page",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-28T11:30:43.878Z"
+    },
+    {
       "type": "pay_clicked",
       "detail": "Pay clicked — advance 1600 on Minimum package, total 3200",
       "clientName": "Visionary Properties",
