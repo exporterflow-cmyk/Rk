@@ -1,9 +1,13 @@
 // Interactive Quote Dashboard — deployable Render version.
 // Zero dependencies (Node >= 18). Client page at /quote/:slug shows ONLY
-// the client preview. Dashboard at /admin is password-gated; every
-// component (including link slug + title + WhatsApp preview) is editable.
+// the client preview. The dashboard is a hidden page: no username, no
+// password — it opens only from the secret admin link /admin/<token>
+// (token from env, never in code/data), which sets a signed cookie and
+// redirects to /dashboard. /admin and /dashboard without the cookie
+// return a plain 404. Every component (including link slug + title +
+// WhatsApp preview) is editable in the dashboard.
 //
-// Required env: ADMIN_PASSWORD, SESSION_SECRET
+// Required env: ADMIN_LINK_TOKEN (long random secret), SESSION_SECRET
 // Persistence env: GITHUB_TOKEN (Contents read/write, repo-scoped).
 //   Without it, data falls back to a local file (ephemeral on Render free
 //   tier) and the dashboard shows a clear warning.
@@ -16,7 +20,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const ADMIN_LINK_TOKEN = process.env.ADMIN_LINK_TOKEN || "";
 const SESSION_SECRET = process.env.SESSION_SECRET || "";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const GITHUB_REPO = process.env.GITHUB_REPO || "exporterflow-cmyk/Rk";
@@ -247,19 +251,36 @@ function persistActivitySoon() {
   if (activitySaveTimer.unref) activitySaveTimer.unref();
 }
 
-/* ---------------- auth ---------------- */
+/* ---------------- hidden admin link auth ----------------
+   No username/password. The dashboard opens only from the secret link
+   /admin/<ADMIN_LINK_TOKEN>, which sets a signed cookie and redirects to
+   /dashboard. Everything admin-shaped returns a plain 404 without it. */
+const sha256 = (v) => crypto.createHash("sha256").update(String(v)).digest();
+const adminConfigured = () => Boolean(ADMIN_LINK_TOKEN);
+// Cookie signing key: SESSION_SECRET when set, else derived from the
+// admin token hash so rotating the token also invalidates old cookies.
+const signingKey = () => SESSION_SECRET || sha256("iq-session:" + ADMIN_LINK_TOKEN).toString("hex");
+const tokenFingerprint = () => sha256(ADMIN_LINK_TOKEN).toString("hex").slice(0, 16);
 function sign(payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const sig = crypto.createHmac("sha256", SESSION_SECRET).update(body).digest("base64url");
+  const sig = crypto.createHmac("sha256", signingKey()).update(body).digest("base64url");
   return body + "." + sig;
 }
 function verify(token) {
-  if (!token || !SESSION_SECRET) return false;
+  if (!token || !adminConfigured()) return false;
   const [body, sig] = String(token).split(".");
   if (!body || !sig) return false;
-  const expect = crypto.createHmac("sha256", SESSION_SECRET).update(body).digest("base64url");
+  const expect = crypto.createHmac("sha256", signingKey()).update(body).digest("base64url");
   if (sig.length !== expect.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expect))) return false;
-  try { return JSON.parse(Buffer.from(body, "base64url").toString()).exp > Date.now(); } catch { return false; }
+  try {
+    const p = JSON.parse(Buffer.from(body, "base64url").toString());
+    return p.exp > Date.now() && p.fp === tokenFingerprint();
+  } catch { return false; }
+}
+function tokenMatches(candidate) {
+  if (!adminConfigured() || !candidate) return false;
+  // Hash both sides first: timing-safe and independent of token length.
+  return crypto.timingSafeEqual(sha256(candidate), sha256(ADMIN_LINK_TOKEN));
 }
 function cookies(req) {
   const out = {};
@@ -271,6 +292,22 @@ function cookies(req) {
 }
 const authed = (req) => verify(cookies(req).iq_session || "");
 const clientIp = (req) => String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "?").split(",")[0].trim();
+const isHttps = (req) => String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim() === "https";
+function sessionCookie(req, maxAgeSeconds) {
+  const value = maxAgeSeconds > 0
+    ? sign({ exp: Date.now() + maxAgeSeconds * 1000, fp: tokenFingerprint() }) : "";
+  return "iq_session=" + encodeURIComponent(value) +
+    "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + maxAgeSeconds +
+    (isHttps(req) ? "; Secure" : "");
+}
+const NOT_FOUND_HTML = "<!DOCTYPE html><html><head><meta charset=\"UTF-8\">" +
+  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+  "<meta name=\"robots\" content=\"noindex\"><title>Not found</title></head>" +
+  "<body style=\"font-family:-apple-system,Roboto,Arial,sans-serif;background:#f4eee1;color:#1d2a20;" +
+  "display:grid;place-items:center;min-height:100dvh;margin:0;padding:16px;text-align:center\">" +
+  "<p>Not found.</p></body></html>";
+const notFound = (res) => send(res, 404, NOT_FOUND_HTML, "text/html; charset=utf-8");
+const notFoundJson = (res) => send(res, 404, { error: "Not found." });
 
 function rateLimited(map, ip, max, windowMs) {
   const now = Date.now();
@@ -278,27 +315,8 @@ function rateLimited(map, ip, max, windowMs) {
   hits.push(now); map.set(ip, hits);
   return hits.length > max;
 }
-const loginHits = new Map();
+const adminLinkHits = new Map();
 const activityHits = new Map();
-
-const LOGIN_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quote Dashboard — Login</title>
-<style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4eee1;color:#1d2a20;display:grid;place-items:center;min-height:100dvh;padding:16px;box-sizing:border-box}
-.card{background:#fff;border:1px solid #e5dcc6;border-radius:20px;padding:28px 24px;max-width:360px;width:100%;box-shadow:0 14px 34px rgba(29,42,32,.10)}
-h1{font-size:22px;margin:0 0 6px}p{color:#6f6a5c;font-size:14px;margin:0 0 18px;line-height:1.5}
-input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #ddd2b8;border-radius:12px;font-size:16px;margin-bottom:12px}
-button{width:100%;background:#166b45;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
-.err{color:#b3261e;font-size:14px;min-height:20px;margin:10px 0 0}</style></head>
-<body><form class="card" id="f"><h1>Quote Dashboard</h1><p>Enter your dashboard password.</p>
-<input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>
-<button type="submit">Log in</button><p class="err" id="err"></p></form>
-<script>document.getElementById("f").addEventListener("submit",async(e)=>{e.preventDefault();
-const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({password:document.getElementById("pw").value})});
-if(r.ok){location.reload();}else{const j=await r.json().catch(()=>({}));
-document.getElementById("err").textContent=j.error||"Login failed.";}});</script>
-</body></html>`;
 
 /* ---------------- client page rendering ---------------- */
 function baseUrl(req) {
@@ -332,7 +350,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/health") {
       return send(res, 200, {
         ok: true,
-        configured: Boolean(ADMIN_PASSWORD && SESSION_SECRET),
+        adminConfigured: adminConfigured(),
         persistence: persistenceMode(),
       });
     }
@@ -357,31 +375,34 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, renderClient(req, settings), "text/html; charset=utf-8");
     }
 
-    /* dashboard */
-    if (req.method === "GET" && url.pathname === "/admin") {
-      return send(res, 200, authed(req) ? ADMIN_HTML : LOGIN_HTML, "text/html; charset=utf-8");
+    /* hidden dashboard — secret link only, plain 404 otherwise */
+    if (url.pathname === "/admin" || url.pathname === "/dashboard") {
+      if (req.method === "GET" && url.pathname === "/dashboard" && authed(req))
+        return send(res, 200, ADMIN_HTML, "text/html; charset=utf-8",
+          { "X-Robots-Tag": "noindex" });
+      return notFound(res);
     }
-    if (req.method === "POST" && url.pathname === "/api/login") {
+    const adminLinkMatch = /^\/admin\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
+    if (adminLinkMatch) {
       const ip = clientIp(req);
-      if (rateLimited(loginHits, ip, 10, 15 * 60 * 1000))
-        return send(res, 429, { error: "Too many tries. Wait 15 minutes." });
-      const { password } = JSON.parse((await readBody(req, 4096)) || "{}");
-      const ok = ADMIN_PASSWORD && typeof password === "string" &&
-        password.length === ADMIN_PASSWORD.length &&
-        crypto.timingSafeEqual(Buffer.from(password), Buffer.from(ADMIN_PASSWORD));
-      if (!ok) return send(res, 401, { error: "Wrong password." });
-      const token = sign({ exp: Date.now() + 12 * 60 * 60 * 1000 });
-      const secure = String(req.headers["x-forwarded-proto"] || "").includes("https") ? "; Secure" : "";
-      return send(res, 200, { ok: true }, undefined, {
-        "Set-Cookie": "iq_session=" + encodeURIComponent(token) +
-          "; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200" + secure,
-      });
+      let candidate = "";
+      try { candidate = decodeURIComponent(adminLinkMatch[1]); } catch {}
+      if (req.method !== "GET" || !tokenMatches(candidate)) {
+        // Rate-limit failed guesses only; Deva's own link never locks him out.
+        rateLimited(adminLinkHits, ip, 20, 15 * 60 * 1000);
+        return notFound(res);
+      }
+      const recentFails = (adminLinkHits.get(ip) || [])
+        .filter((t) => Date.now() - t < 15 * 60 * 1000).length;
+      if (recentFails > 20) return notFound(res);
+      // Token leaves the address bar: cookie + redirect to /dashboard.
+      return send(res, 302,
+        "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><title>Opening</title></head><body></body></html>",
+        "text/html; charset=utf-8",
+        { Location: "/dashboard", "Set-Cookie": sessionCookie(req, 30 * 24 * 60 * 60),
+          "X-Robots-Tag": "noindex" });
     }
-    if (req.method === "POST" && url.pathname === "/api/logout") {
-      return send(res, 200, { ok: true }, undefined, {
-        "Set-Cookie": "iq_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0",
-      });
-    }
+    if (url.pathname.startsWith("/admin/")) return notFound(res);
 
     /* client activity (public, guarded) */
     if (req.method === "POST" && url.pathname === "/api/activity") {
@@ -404,9 +425,13 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
 
-    /* dashboard API (auth required) */
+    /* dashboard API (secret-link cookie required; hidden otherwise) */
     if (url.pathname.startsWith("/api/admin/")) {
-      if (!authed(req)) return send(res, 401, { error: "Login required." });
+      if (!authed(req)) return notFoundJson(res);
+      if (req.method === "POST" && url.pathname === "/api/admin/logout") {
+        return send(res, 200, { ok: true }, undefined,
+          { "Set-Cookie": sessionCookie(req, 0) });
+      }
       if (req.method === "GET" && url.pathname === "/api/admin/state") {
         return send(res, 200, {
           settings: state.settings,
@@ -430,10 +455,10 @@ const server = http.createServer(async (req, res) => {
         await persist("activity cleared");
         return send(res, 200, { ok: true });
       }
-      return send(res, 404, { error: "Not found." });
+      return notFoundJson(res);
     }
 
-    return send(res, 404, { error: "Not found." });
+    return notFoundJson(res);
   } catch (e) {
     return send(res, (e && e.status) || 500, { error: String(e && e.message ? e.message : e) });
   }

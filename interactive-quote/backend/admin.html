@@ -64,11 +64,13 @@ border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-ins
   <header>
     <h1>Quote Dashboard</h1><span class="sp"></span>
     <button class="btn ghost small" id="previewBtn">Open client link</button>
-    <button class="btn ghost small" id="logoutBtn">Log out</button>
+    <button class="btn ghost small" id="logoutBtn">Lock dashboard</button>
   </header>
   <p style="color:var(--muted);margin:0;font-size:14.5px;line-height:1.55">
     Edit every component here. The client link shows <b>only the client preview</b> — never this dashboard.
-    Save, and the client page updates on the same link.</p>
+    Save, and the client page updates on the same link.<br>
+    <b>Your admin link is a secret key</b> — anyone who has it can edit this quote.
+    Never send it to clients; send only the client link below. Bookmark your admin link to come back.</p>
 
   <div class="warn" id="persistWarn"></div>
   <div class="warn" id="zeroWarn"></div>
@@ -293,7 +295,11 @@ function renderActivity(list) {
 }
 async function load() {
   const r = await fetch("/api/admin/state");
-  if (!r.ok) { location.reload(); return; }
+  if (!r.ok) {
+    $("saveStatus").className = "err";
+    $("saveStatus").textContent = "Session expired. Open your secret admin link again to unlock the dashboard.";
+    return;
+  }
   const j = await r.json();
   S = j.settings; clientLink = j.clientLink;
   if (j.persistence !== "github") {
@@ -321,7 +327,7 @@ $("copyLink").addEventListener("click", async () => {
 });
 $("previewBtn").addEventListener("click", () => window.open(clientLink, "_blank", "noopener"));
 $("logoutBtn").addEventListener("click", async () => {
-  await fetch("/api/logout", { method: "POST" }); location.reload();
+  await fetch("/api/admin/logout", { method: "POST" }); location.href = "/";
 });
 $("clearActivity").addEventListener("click", async () => {
   await fetch("/api/admin/activity/clear", { method: "POST" }); renderActivity([]);
