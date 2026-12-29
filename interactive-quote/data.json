@@ -146,6 +146,18 @@
       "type": "packages_viewed",
       "detail": "Viewed the packages / pricing",
       "clientName": "Visionary Properties",
+      "at": "2026-12-29T15:14:53.362Z"
+    },
+    {
+      "type": "opened",
+      "detail": "Opened the quote page",
+      "clientName": "Visionary Properties",
+      "at": "2026-12-29T15:14:53.081Z"
+    },
+    {
+      "type": "packages_viewed",
+      "detail": "Viewed the packages / pricing",
+      "clientName": "Visionary Properties",
       "at": "2026-12-29T02:39:32.013Z"
     },
     {
