@@ -24,7 +24,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdro
 .hbar img{width:52px;height:52px;border-radius:50%}
 .brand{line-height:1.15}.brand b{font-family:"Cormorant Garamond",serif;font-size:27px;letter-spacing:.22em;color:var(--blue)}
 .brand span{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:700}
-.hbar .sp{flex:1}.hlink{font-weight:700;font-size:14px;color:var(--blue)}
+.hbar .sp{flex:1}.hbar .btn{white-space:nowrap}.hlink{font-weight:700;font-size:14px;color:var(--blue)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 28px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.25s}
 .btn-blue{background:var(--blue);color:#fff;box-shadow:0 14px 30px rgba(36,69,126,.25)}
 .btn-blue:hover{background:var(--blue2);transform:translateY(-2px)}
@@ -129,6 +129,7 @@ footer a:hover{color:#f3d97b}
 .reveal{opacity:0;transform:translateY(26px);transition:.8s ease}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:860px){
+ .brand b{font-size:21px}.brand span{font-size:8px}.hbar img{width:44px;height:44px}.hbar .btn{padding:11px 16px!important;font-size:13px}
  .hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.branch-grid{grid-template-columns:1fr}
  .foot{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.hlink{display:none}
  .sticky{display:flex}.badge{left:10px}.count div{min-width:64px}
