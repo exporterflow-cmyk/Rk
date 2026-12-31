@@ -29,15 +29,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop
 .btn-gold{background:linear-gradient(135deg,#dcbc4e,var(--gold));color:#2b2100;box-shadow:0 14px 30px rgba(201,162,39,.35)}
 .btn-line{border-color:#d8d2c2;color:var(--blue);background:#fff}
 .btn:hover{transform:translateY(-2px)}
-.hero{padding:clamp(52px,8vw,96px) 0 30px;background:radial-gradient(700px 420px at 90% 0%,rgba(201,162,39,.13),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(36,69,126,.07),transparent 60%),var(--ivory);text-align:center}
+.hero{padding:clamp(34px,5vw,56px) 0 18px;background:radial-gradient(700px 420px at 90% 0%,rgba(201,162,39,.13),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(36,69,126,.07),transparent 60%),var(--ivory);text-align:center}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
 .eyebrow:before,.eyebrow:after{content:"";width:44px;height:1px;background:var(--gold)}
 h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,7.5vw,82px);line-height:1.05;color:var(--blue2);margin:20px auto 16px;max-width:14em}
 h1 em{font-style:italic;color:var(--gold2)}
 .lede{color:var(--mut);font-size:18px;max-width:42em;margin:0 auto}
-.demo-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(36px,6vw,90px);align-items:start;padding:56px 0 90px}
+.demo-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,64px);align-items:start;padding:34px 0 56px}
 .steps{display:grid;gap:14px}
-.step{display:flex;gap:18px;text-align:left;width:100%;padding:24px 26px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-family:inherit;transition:.25s}
+.step{display:flex;gap:16px;text-align:left;width:100%;padding:18px 22px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-family:inherit;transition:.25s}
 .step:hover{border-color:rgba(201,162,39,.7)}
 .step.on{border-color:var(--blue);background:#f5f8fd;box-shadow:0 20px 44px rgba(27,53,99,.1)}
 .step .n{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;background:#fff}
@@ -99,7 +99,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 .dots i{width:9px;height:9px;border-radius:50%;background:#ddd3ba;transition:.3s}
 .dots i.on{background:var(--gold);transform:scale(1.35)}
 /* compare + benefits */
-section{padding:clamp(70px,9vw,110px) 0}
+section{padding:clamp(42px,6vw,68px) 0}
 .alt{background:var(--ivory);border-block:1px solid var(--line)}
 .sec-head{max-width:700px;margin:0 auto 50px;text-align:center}
 h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(38px,6vw,60px);line-height:1.08;color:var(--blue2);margin:18px 0 14px}
@@ -173,11 +173,23 @@ footer{background:var(--blue2);color:#93a7c9;border-top:1px solid rgba(255,255,2
    <div class="scr" data-scr="1"><div class="scr-body">
     <div class="mini-eyebrow">Anniversary Sale · Admissions Open</div>
     <div class="mini-h">Makeup Course<br><em>25 January</em> Batch</div>
-    <p class="mini-p">With a <b>free makeup kit</b> for every student. Check what you learn, both branches and our work — before messaging.</p>
-    <img class="mini-img" src="assets/DSC01740-1-Copy-scaled.jpg" alt="Bridal look by Bolgani">
-    <div class="chips"><span>✦ Free Makeup Kit</span><span>✦ Dilsukhnagar</span><span>✦ Gachibowli</span><span>✦ 1 Year Support</span></div>
-    <button class="mini-cta" data-go="2">Check My Seat →</button>
-   </div><div class="tap-hint">She checks the batch first — then taps</div></div>
+    <p class="mini-p"><b>Free makeup kit</b> for every student. Dilsukhnagar &amp; Gachibowli.</p>
+    <div class="chips" style="margin:12px 0"><span>✦ Free Kit</span><span>✦ 2 Branches</span><span>✦ 1 Year Support</span></div>
+    <div style="border:1.5px solid var(--line);border-radius:18px;padding:16px;background:#fff;box-shadow:0 14px 30px rgba(27,53,99,.1)">
+     <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <b style="font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--blue2)">Check your <em style="color:var(--gold2)">seat</em></b>
+      <span style="font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--mut)">QUESTION 1 OF 4</span></div>
+     <div class="qbar" style="margin:10px 0 12px"><i style="width:0%"></i></div>
+     <div style="font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--blue2);line-height:1.15">What do you want to learn?</div>
+     <div class="mopts" style="grid-template-columns:1fr 1fr;display:grid;gap:8px;margin-top:12px">
+      <button class="mopt" data-go="2" style="padding:12px;font-size:13.5px">Master Makeup Course</button>
+      <button class="mopt" data-go="2" style="padding:12px;font-size:13.5px">Bridal Makeup</button>
+      <button class="mopt" data-go="2" style="padding:12px;font-size:13.5px">Hair &amp; Draping</button>
+      <button class="mopt" data-go="2" style="padding:12px;font-size:13.5px">Not sure yet</button>
+     </div>
+    </div>
+    <p class="mini-p" style="margin-top:12px;text-align:center;font-size:12.5px">Course, branches and work are below — enquiry first, no long scroll.</p>
+   </div><div class="tap-hint">Enquiry is at the top — she taps an answer directly</div></div>
 
    <!-- 2 QUIZ -->
    <div class="scr" data-scr="2"><div class="scr-body">
@@ -245,7 +257,7 @@ Where is your academy?</div>
   <div class="ben reveal"><div class="ic">✦</div><h3>Qualified enquiries</h3><p>Every message carries course, goal, branch and start date, so your team knows who is serious about the January batch.</p></div>
   <div class="ben reveal"><div class="ic">✦</div><h3>Branch-wise clarity</h3><p>Dilsukhnagar or Gachibowli is chosen inside the page, so enquiries can be guided to the right branch immediately.</p></div>
   <div class="ben reveal"><div class="ic">✦</div><h3>Works everywhere</h3><p>The same link can sit in your ad destination, Instagram bio and WhatsApp status — one link for the whole batch campaign.</p></div>
-  <div class="ben reveal"><div class="ic">✦</div><h3>Easy for students</h3><p>Four taps and her number at the end. No long form, no typing paragraphs — designed for a phone, in under a minute.</p></div>
+  <div class="ben reveal"><div class="ic">✦</div><h3>Enquiry first, short page</h3><p>Questions sit at the top, in the first screen. Four taps, number last, under a minute — and the whole page is compact on mobile, so she never scrolls through endless text.</p></div>
   <div class="ben reveal"><div class="ic">✦</div><h3>Batch urgency built in</h3><p>A live countdown to 25 January and the free kit offer stay in front of her while she decides.</p></div>
  </div>
 </div></section>
@@ -268,7 +280,7 @@ Where is your academy?</div>
 <script>
 const STEPS=[
  ["She sees your ad","Your 25 January batch ad with the free makeup kit. She taps Contact Us."],
- ["The batch page opens","Instead of a blank WhatsApp chat, she first checks the kit offer, branches, course and your work."],
+ ["The batch page opens — enquiry at the top","Ad click lands straight on the questions, with the free kit offer above them. No long scroll before she can fill it. Course, branches and work sit below."],
  ["She answers 4 taps","Course, goal, branch and start date — then her name and WhatsApp number last."],
  ["You receive it ready-made","One complete enquiry on your WhatsApp. Your team replies with fee and seat details directly."]
 ];
