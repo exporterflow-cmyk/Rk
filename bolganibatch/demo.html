@@ -36,15 +36,15 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,6
 h1 em{font-style:italic;color:var(--gold2)}
 .lede{color:var(--mut);font-size:16px;max-width:42em;margin:0 auto}
 .demo-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(22px,4vw,52px);align-items:start;padding:20px 0 44px}
-.steps{display:grid;gap:14px}
-.step{display:flex;gap:16px;text-align:left;width:100%;padding:18px 22px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-family:inherit;transition:.25s}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;padding:18px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-family:inherit;transition:.25s}
 .step:hover{border-color:rgba(201,162,39,.7)}
 .step.on{border-color:var(--blue);background:#f5f8fd;box-shadow:0 20px 44px rgba(27,53,99,.1)}
-.step .n{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;background:#fff}
+.step .n{flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;background:#fff}
 .step.on .n{background:var(--blue);color:#f3d97b;border-color:var(--blue)}
-.step h3{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--blue2);line-height:1.15}
-.step p{color:var(--mut);font-size:15px;margin-top:4px}
-.controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.step h3{font-family:"Cormorant Garamond",serif;font-size:23px;color:var(--blue2);line-height:1.15}
+.step p{color:var(--mut);font-size:13.5px;margin-top:2px;line-height:1.45}
+.controls{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;padding:16px 0 4px}.controls .btn{padding:13px 22px}
 /* phone */
 .phone-wrap{position:sticky;top:104px}
 .phone{width:min(360px,88vw);background:#101828;border-radius:48px;padding:12px;box-shadow:0 50px 100px rgba(16,24,40,.35)}
@@ -146,15 +146,15 @@ footer{background:var(--blue2);color:#93a7c9;border-top:1px solid rgba(255,255,2
  <p class="lede">Tap through the phone like a student. Sample student — nothing sends in this demo.</p>
 </div></div>
 
-<div class="wrap demo-grid">
- <div>
-  <div class="steps" id="steps"></div>
-  <div class="controls">
+<div class="wrap"><div class="controls">
    <button class="btn btn-gold" id="play">▶ Play Full Demo</button>
    <button class="btn btn-line" id="restart">Restart</button>
    <a class="btn btn-blue" href="index.html">Open The Real Page →</a>
-  </div>
-  <p style="color:var(--mut);font-size:14px;margin-top:18px">You can also tap inside the phone yourself — choose a course, goal and branch, and watch the WhatsApp message build itself.</p>
+  </div></div>
+<div class="wrap demo-grid">
+ <div>
+  <div class="steps" id="steps"></div>
+  <p style="color:var(--mut);font-size:14px;margin-top:18px">Or tap inside the phone and watch the enquiry build.</p>
  </div>
 
  <div class="phone-wrap">
@@ -278,10 +278,10 @@ Where is your academy?</div>
 
 <script>
 const STEPS=[
- ["Student sees your ad","Your 25 January batch ad with the free makeup kit. The student taps Contact Us."],
- ["The batch page opens — enquiry at the top","Ad click lands straight on the questions, with the free kit offer above them. No long scroll before the student can fill it. Course, branches and work sit below."],
- ["Student answers 4 taps","Course, goal, branch and start date — then name and WhatsApp number last."],
- ["You receive it ready-made","One complete enquiry on your WhatsApp. Your team replies with fee and seat details directly."]
+ ["Student sees your ad","25 January batch ad, free makeup kit."],
+ ["The batch page opens — enquiry at the top","Ad click lands straight on the questions. No long scroll."],
+ ["Student answers 4 taps","Course, goal, branch, start date. Name and number last."],
+ ["You receive it ready-made","Complete enquiry on your WhatsApp. Reply with fee and seats."]
 ];
 const stepsEl=document.getElementById("steps");
 stepsEl.innerHTML=STEPS.map((s,i)=>`<button class="step ${i===0?"on":""}" data-step="${i}">
