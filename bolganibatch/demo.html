@@ -42,7 +42,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,6
 h1 em{font-style:italic;color:var(--gold2)}
 .lede{color:var(--mut);font-size:16px;max-width:42em;margin:0 auto}
 .demo-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(22px,4vw,52px);align-items:start;padding:20px 0 44px}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .step{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;padding:18px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-family:inherit;transition:.25s}
 .step:hover{border-color:rgba(201,162,39,.7)}
 .step.on{border-color:var(--blue);background:#f5f8fd;box-shadow:0 20px 44px rgba(27,53,99,.1)}
@@ -159,7 +159,7 @@ footer{background:var(--blue2);color:#93a7c9;border-top:1px solid rgba(255,255,2
 
 <div class="wrap"><div class="controls">
    <button class="btn btn-gold" id="play">▶ Play Full Demo</button>
-   <button class="btn btn-line" id="restart">Restart</button>
+   <button class="btn btn-line" id="restart" style="background:#ffffff;color:#24457e;border:1.5px solid #d8d2c2">Restart</button>
    <a class="btn btn-blue" href="index.html">Open The Real Page →</a>
   </div></div>
 <div class="wrap demo-grid">
